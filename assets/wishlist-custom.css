@@ -17,10 +17,11 @@
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 30px !important;
-  height: 30px !important;
+  width: 26px !important;
+  height: 26px !important;
   margin: 0 !important;
   margin-inline-end: 0 !important;
+  padding: 0 !important;
   vertical-align: middle !important;
   text-decoration: none !important;
 }
@@ -40,24 +41,31 @@
   position: absolute !important;
   top: -3px !important;
   right: -5px !important;
+  width: 15px !important;
+  height: 15px !important;
   min-width: 15px !important;
-  height: auto !important;
-  padding: 3px !important;
-  border-radius: 12px !important;
+  max-width: 15px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
   background: var(--header-text-col, #000000) !important;
   color: var(--header-bg-col, #FFFFFF) !important;
   font-size: 9px !important;
-  font-weight: 500 !important;
-  line-height: 1em !important;
+  font-weight: 600 !important;
+  line-height: 15px !important;
   text-align: center !important;
   white-space: nowrap !important;
   box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   pointer-events: none !important;
   z-index: 2 !important;
+  letter-spacing: 0 !important;
+  overflow: hidden !important;
 }
 
 .wishlist-hero-header-icon .wishlist-hero-items-count.wishlist-hero-items-count-exists {
-  display: inline-block !important;
+  display: flex !important;
 }
 
 .wishlist-hero-header-icon .wishlist-hero-items-count:empty,
