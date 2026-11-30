@@ -33,8 +33,7 @@
           "settings": {
             "desktop_image": "shopify://shop_images/new_navratri_web_banner.png",
             "mobile_image": "shopify://shop_images/new_mobile_version.png",
-            "alt_text": "Navratri Banner",
-            "link": "#shop-by-navratri"
+            "alt_text": "Navratri Banner"
           }
         }
       },
