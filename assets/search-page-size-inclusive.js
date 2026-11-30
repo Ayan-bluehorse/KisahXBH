@@ -248,6 +248,10 @@
     if (!isSearchPage) return;
 
     const params = new URLSearchParams(window.location.search);
+    const sortBy = params.get('sort_by');
+    // If user explicitly chose a sort order (e.g. Price: Low to High, Newest, etc.), do not override it
+    if (sortBy && sortBy !== 'relevance') return;
+
     const q = params.get('q');
     const grid = document.querySelector('.search-infinite-scroll-grid, #product-grid, .product-grid');
     if (!grid) return;
@@ -297,6 +301,8 @@
 
   window.__reorderSearchGrid = function () {
     const params = new URLSearchParams(window.location.search);
+    const sortBy = params.get('sort_by');
+    if (sortBy && sortBy !== 'relevance') return;
     const q = params.get('q');
     const grid = document.querySelector('.search-infinite-scroll-grid, #product-grid, .product-grid');
     if (grid && q) {

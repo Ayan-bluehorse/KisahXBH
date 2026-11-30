@@ -520,7 +520,9 @@
     initAutocompleteTracking();
     monitorZeroResults();
     guardPageviewInflation();
-    initSnizeReordering();
+    // Disabled: Prevents hardcoded client-side inventory/size-tier reordering from corrupting
+    // native search relevance and breaking user-selected sort orders (e.g. Price: Low to High).
+    // initSnizeReordering();
   }
 
   if (document.readyState === 'loading') {
