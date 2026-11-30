@@ -20,6 +20,38 @@
     return null
     {% endif %}
   }
+
+  function handleShopifyLogin(e, redirectUrl) {
+    if (e) {
+      if (typeof e.preventDefault === 'function') e.preventDefault();
+      if (typeof e.stopPropagation === 'function') e.stopPropagation();
+    }
+    const targetUrl = redirectUrl || '/account#orders';
+    const customerId = getCustomerId();
+    let token = null;
+    try {
+      if (typeof getValueFromCookiesOrLocalStorage === 'function' && typeof XGokwikCoreToken === 'function' && window.merchantInfo) {
+        token = getValueFromCookiesOrLocalStorage(XGokwikCoreToken(window.merchantInfo.environment));
+      }
+    } catch(err) {}
+
+    // 1. If already authenticated in Shopify, navigate immediately
+    if (customerId != null) {
+      window.location.href = targetUrl;
+      return;
+    }
+
+    // 2. If KwikPass SSO is ready, trigger seamless SSO login
+    if (typeof handleKpAndShopifyLogin === 'function') {
+      handleKpAndShopifyLogin(targetUrl);
+    } else if (typeof window.handleKpAndShopifyLogin === 'function') {
+      window.handleKpAndShopifyLogin(targetUrl);
+    } else {
+      // 3. Fallback direct navigation
+      window.location.href = targetUrl;
+    }
+  }
+  window.handleShopifyLogin = handleShopifyLogin;
   
   // This script will change for every merchant
 
@@ -199,7 +231,7 @@
  // dropdown for desktop (opens on clicking kwikpass icon if user logged in)
  const drawerhtmlDesktop = `<div id="kwikpass-drawer-desktop">
   <ul>
-    <a href="/account" onclick="event.preventDefault();handleShopifyLogin(event,'/account')" tabindex="0" style=" display: flex">
+    <a href="/account#orders" onclick="handleShopifyLogin(event,'/account#orders')" tabindex="0" style="display: flex">
     <p>
        <svg
         width="16"
