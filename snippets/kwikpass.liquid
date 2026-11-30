@@ -57,46 +57,25 @@
     if (logoutElement) logoutElement.addEventListener('click', handleLogout);  
   }
 
-  if (typeof window.handleShopifyLogin !== 'function') {
-    window.handleShopifyLogin = function(e, redirectUrl) {
-      if (e) {
-        if (typeof e.preventDefault === 'function') e.preventDefault();
-        if (typeof e.stopPropagation === 'function') e.stopPropagation();
-      }
-      const targetUrl = redirectUrl || '/account#orders';
-      const customerId = typeof getCustomerId === 'function' ? getCustomerId() : {% if customer %}{{ customer.id | json }}{% else %}null{% endif %};
-      if (customerId != null) {
-        window.location.href = targetUrl;
-        return;
-      }
-      if (typeof handleKpAndShopifyLogin === 'function') {
-        handleKpAndShopifyLogin(targetUrl);
-      } else {
-        window.location.href = targetUrl;
-      }
-    };
-  }
+   let isElementsWithAccountClickable = true;
 
-  let isElementsWithAccountClickable = true;
-
-  const elementsWithAccount = document.querySelectorAll('a[href="/account"], a[href="/account#orders"]');
-  elementsWithAccount.forEach((element) => {
-      element.addEventListener('click', async (e) => {
-        e.preventDefault();
-        const targetUrl = element.getAttribute('href') || '/account#orders';
-        const customerId = typeof getCustomerId === 'function' ? getCustomerId() : null;
-        token = getValueFromCookiesOrLocalStorage(XGokwikCoreToken(window.merchantInfo?.environment));
-        if (token && customerId != null) {
-          window.location.href = targetUrl;
-        } else {
-          if (typeof handleKpAndShopifyLogin === 'function') {
-            handleKpAndShopifyLogin(targetUrl);
+    const elementsWithAccount = document.querySelectorAll('a[href="/account"]');
+    elementsWithAccount.forEach((element) => {
+        element.addEventListener('click', async (e) => {
+          e.preventDefault();
+         const customerId = typeof getCustomerId === 'function' ? getCustomerId() : null;
+         token = getValueFromCookiesOrLocalStorage(XGokwikCoreToken(window.merchantInfo?.environment));
+          if (token && customerId != null) {
+            window.location.href = "/account";
           } else {
-            window.location.href = targetUrl;
+            if (typeof handleKpAndShopifyLogin === 'function') {
+              handleKpAndShopifyLogin("/account");
+            } else {
+              window.location.href = "/account/login";
+            }
           }
-        }
-      });
-  });
+        });
+    });
 
   // Add a click event listener to the document
   document.addEventListener('click', function(event) {

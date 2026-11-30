@@ -982,19 +982,19 @@
 
       const hasCustomer = {% if customer %}true{% else %}false{% endif %};
       if (hasCustomer) {
-        window.location.href = '{{ routes.account_url }}#orders';
+        window.location.href = '{{ routes.account_url }}';
         return;
       }
 
       // Check GoKwik Kwikpass handlers
       if (typeof window.handleKpAndShopifyLogin === 'function') {
-        window.handleKpAndShopifyLogin('{{ routes.account_url }}#orders');
+        window.handleKpAndShopifyLogin('/account');
       } else {
         const kpLogo = document.getElementById('kp-login-button-header-logo') || document.querySelector('#kp-login-button-header-logo');
         if (kpLogo) {
           kpLogo.click();
         } else {
-          window.location.href = '{{ routes.account_url }}#orders';
+          window.location.href = '{{ routes.account_url }}';
         }
       }
     });

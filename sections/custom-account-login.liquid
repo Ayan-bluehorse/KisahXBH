@@ -143,28 +143,18 @@
 } 
 #shopify-section-{{section.id}} .go-back-btn{
      display:none;
-     margin-bottom: 24px;
+     float:right;
+    
 }
 #shopify-section-{{section.id}} .go-back-btn a{
-    font-family: var(--base-font-family);
+     font-family: var(--base-font-family);
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
     font-size: 14px;
-    line-height: 18px;
-    color: #201747;
-    background: #F4F1EC;
-    padding: 8px 18px;
-    border-radius: 99px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    border: 1px solid #E5DFD5;
-    transition: all 0.2s ease;
-}
-#shopify-section-{{section.id}} .go-back-btn a:hover{
-    background: #201747;
-    color: #FFFFFF;
+    line-height: 15px;
+    text-align: right;
+    text-decoration-line: underline;
+    color: #000000;
 }
 @media screen and (max-width:768px){
 #shopify-section-{{section.id}} #customer_sidebar .profile-head-name h3{
@@ -198,16 +188,16 @@
     {% comment %} <h2 class="title align-center">{{ 'customer.account.title' | t }}</h2> {% endcomment %}
     <h5 class="name">Hello {{ customer.name }}</h5>
      <div class="go-back-btn">
-        <a href="/account">&larr; Back to Account Menu</a>
+        <a href="/account">Go Back</a>
       </div>
   </div>
 
   <ul class="acc-nav-list">
       {% for navLinks in linklists[section.settings.accnavList].links %}
         {%- assign navicons =  navLinks.title | downcase | handleize | prepend:'user-' | append:'.png' -%}
-      <li class="acc-nav-item acc-nav-item--{{ navLinks.title | handleize }} {{ navLinks.title | handleize }} {{ navLinks.title }}">
+      <li class="{{ navLinks.title }}">
         {%- assign downcaseTitle = navLinks.title | downcase -%}
-        <a href="{{ navLinks.url }}" class="acc-nav-link {% if downcaseTitle contains 'profile' %}active profile-trigger{% elsif downcaseTitle contains 'order' %}orders-trigger{% endif %}" data-target="{% if downcaseTitle contains 'order' %}orders{% elsif downcaseTitle contains 'profile' %}profile{% endif %}">
+        <a href="{{ navLinks.url }}" class="{% if downcaseTitle == 'profile' %}active{% endif %}">
           <span>
             <span class="nav-icon-holder {{ navLinks.title | handleize }}">
                {%- if images[navicons] != blank -%}
@@ -305,9 +295,6 @@
     </div>
 
     <div id="customer_orders" data-cc-animate>
-      <div class="orders-head-name profile-head-name" style="background:#201747;padding:12px 20px;margin-bottom:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;">
-        <h3 style="color:#FFFFFF;font-size:20px;margin:0;font-family:var(--base-font-family);font-weight:500;">Order History</h3>
-      </div>
       {% paginate customer.orders by 20 %}
         {% if customer.orders.size != 0 %}
           <link rel="stylesheet" href="{{ 'responsive-table.css' | asset_url }}">
@@ -363,12 +350,7 @@
             </table>
           </responsive-table>
         {% else %}
-          <div class="no-orders-wrap" style="text-align:center;padding:48px 24px;background:#FFFFFF;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.06);margin:0 auto;max-width:560px;">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C5A467" stroke-width="1.6" style="margin:0 auto 16px;display:block;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <h4 style="font-size:18px;margin-bottom:8px;color:#201747;font-weight:600;">No Orders Found</h4>
-            <p style="color:#666666;font-size:14px;line-height:1.5;margin-bottom:24px;">You haven't placed any orders with this account yet. Looking for our latest handcrafted kurta sets and nehru jackets?</p>
-            <a href="/collections/all" class="btn" style="display:inline-block;background:#201747;color:#FFFFFF;padding:12px 28px;border-radius:99px;font-weight:600;font-size:14px;text-decoration:none;">Explore Collections</a>
-          </div>
+          <p>{{ 'customer.orders.none' | t }}</p>
         {% endif %}
 
         <div class="pagination-row">{% render 'pagination-control', paginate: paginate %}</div>
@@ -380,100 +362,35 @@
 
 
 <script>
-  (function() {
-    function initAccountNav() {
-      var navList = document.querySelector('.acc-nav-list');
-      var profileDetails = document.querySelector('#customer_detail');
-      var orderDetails = document.querySelector('#customer_orders');
-      var goBack = document.querySelector('.go-back-btn');
-
-      function showOrders() {
-        if (navList) navList.style.display = 'none';
-        if (profileDetails) profileDetails.style.display = 'none';
-        if (orderDetails) orderDetails.style.display = 'block';
-        if (goBack) goBack.style.display = 'block';
-      }
-
-      function showProfile() {
-        if (navList) navList.style.display = 'none';
-        if (orderDetails) orderDetails.style.display = 'none';
-        if (profileDetails) profileDetails.style.display = 'block';
-        if (goBack) goBack.style.display = 'block';
-      }
-
-      function showMenu() {
-        if (navList) navList.style.display = 'block';
-        if (orderDetails) orderDetails.style.display = 'none';
-        if (profileDetails) profileDetails.style.display = 'none';
-        if (goBack) goBack.style.display = 'none';
-        try {
-          if (window.location.hash) {
-            history.pushState(null, '', window.location.pathname + window.location.search);
-          }
-        } catch(e){}
-      }
-
-      function checkInitialView() {
-        var hash = (window.location.hash || '').toLowerCase();
-        var search = (window.location.search || '').toLowerCase();
-        if (hash.includes('order') || search.includes('order') || search.includes('view=orders')) {
-          showOrders();
-        } else if (hash.includes('profile') || search.includes('profile')) {
-          showProfile();
-        }
-      }
-
-      if (navList) {
-        navList.addEventListener('click', function(e) {
-          var targetEl = e.target.closest('a, li');
-          if (!targetEl) return;
-          var text = (targetEl.textContent || '').toLowerCase();
-          var href = (targetEl.getAttribute('href') || '').toLowerCase();
-          var isOrders = text.includes('order') || href.includes('order') || targetEl.classList.contains('orders-trigger');
-          var isProfile = text.includes('profile') || href.includes('profile') || targetEl.classList.contains('profile-trigger');
-
-          if (isOrders) {
-            e.preventDefault();
-            e.stopPropagation();
-            showOrders();
-            try { history.pushState(null, '', '#orders'); } catch(err){}
-          } else if (isProfile) {
-            e.preventDefault();
-            e.stopPropagation();
-            showProfile();
-            try { history.pushState(null, '', '#profile'); } catch(err){}
-          }
-        });
-      }
-
-      if (goBack) {
-        goBack.addEventListener('click', function(e) {
-          e.preventDefault();
-          showMenu();
-        });
-      }
-
-      window.addEventListener('popstate', function() {
-        var hash = (window.location.hash || '').toLowerCase();
-        var search = (window.location.search || '').toLowerCase();
-        if (hash.includes('order') || search.includes('order')) {
-          showOrders();
-        } else if (hash.includes('profile') || search.includes('profile')) {
-          showProfile();
-        } else {
-          showMenu();
-        }
-      });
-
-      checkInitialView();
+  let profilebtn = document.querySelector('.profile');
+  let orderBtn = document.querySelector('.orders');
+  let goback = document.querySelector('.go-back-btn');
+  profilebtn.addEventListener("click", function(event){
+      event.preventDefault();
+    let linkshide = document.querySelector('.acc-nav-list');
+    let profiledetails = document.querySelector('#customer_detail');
+     linkshide.style.display="none";
+    profiledetails.style.display="block";
+     if( profiledetails.style.display="block" ){
+        goback.style.display="block";
     }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAccountNav);
-    } else {
-      initAccountNav();
+    else{
+       goback.style.display="none";
+   }
+  })
+  
+  orderBtn.addEventListener("click", function(event){
+     let linkshide = document.querySelector('.acc-nav-list');
+     let orderDetails = document.querySelector('#customer_orders');
+      linkshide.style.display="none";
+       orderDetails.style.display="block"
+     if( orderDetails.style.display="block" ){
+        goback.style.display="block";
     }
-  })();
+    else{
+       goback.style.display="none";
+   }
+  })
 </script>
 
 {% schema %}
