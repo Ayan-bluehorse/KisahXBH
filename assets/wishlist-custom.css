@@ -9,6 +9,71 @@
  */
 
 /* ==========================================================================
+   0. HEADER WISHLIST ICON & COUNT BADGE (MATCHES ADD TO BAG UI)
+   ========================================================================== */
+.wishlist-hero-header-icon,
+.site-header__icon.wishlist-hero-header-icon {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  margin-inline-end: 0 !important;
+  vertical-align: middle !important;
+  text-decoration: none !important;
+}
+
+.wishlist-hero-header-icon svg {
+  width: 19px !important;
+  height: 19px !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+/* Counter badge matches .cart-link__count exactly */
+.wishlist-hero-header-icon .wishlist-hero-items-count,
+.wishlist-hero-header-icon [class*="wishlist-hero-items-count"],
+.wishlist-hero-header-icon .cart-count-bubble,
+.wishlist-hero-header-icon .site-header__cart-indicator {
+  position: absolute !important;
+  top: -3px !important;
+  right: -5px !important;
+  min-width: 15px !important;
+  height: auto !important;
+  padding: 3px !important;
+  border-radius: 12px !important;
+  background: var(--header-text-col, #000000) !important;
+  color: var(--header-bg-col, #FFFFFF) !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  line-height: 1em !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.wishlist-hero-header-icon .wishlist-hero-items-count.wishlist-hero-items-count-exists {
+  display: inline-block !important;
+}
+
+.wishlist-hero-header-icon .wishlist-hero-items-count:empty,
+.wishlist-hero-header-icon .wishlist-hero-items-count[style*="display: none"],
+.wishlist-hero-header-icon .wishlist-hero-items-count[style*="display:none"],
+.wishlist-hero-header-icon .wishlist-hero-items-count:not(.wishlist-hero-items-count-exists) {
+  display: none !important;
+}
+
+[dir=rtl] .wishlist-hero-header-icon .wishlist-hero-items-count,
+[dir=rtl] .wishlist-hero-header-icon [class*="wishlist-hero-items-count"] {
+  right: auto !important;
+  left: -5px !important;
+}
+
+/* ==========================================================================
    1. MODAL WRAPPER & CONTAINER OVERRIDES
    ========================================================================== */
 #wishlisthero-popup-display-container,
