@@ -1,0 +1,602 @@
+/**
+ * Wishlist Hero UI Custom Luxury Styling - Kisah
+ * Harmonizes the Wishlist modal/drawer with Kisah's luxury branding:
+ * - Brand Colors: Royal Navy (#201747), Regal Gold (#C5A467), Warm Cream (#FAF8F5), Elegant Gray (#ECE7E1)
+ * - Modern luxury rounded pill buttons
+ * - Portrait aspect ratio product imagery
+ * - Clean editorial typography and removal of technical debug timestamps
+ * - Premium hover states and mobile-optimized responsiveness
+ */
+
+/* ==========================================================================
+   1. MODAL WRAPPER & CONTAINER OVERRIDES
+   ========================================================================== */
+#wishlisthero-popup-display-container,
+.wishlisthero-popup-display-container {
+  font-family: var(--base-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  z-index: 999999 !important;
+}
+
+#wishlisthero-popup-display-container .MuiDialog-paper,
+.wishlisthero-popup-display-container .MuiDialog-paper {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(32, 23, 71, 0.18) !important;
+  background-color: #FFFFFF !important;
+  overflow: hidden !important;
+  border: 1px solid #ECE7E1 !important;
+}
+
+/* ==========================================================================
+   2. HEADER & CLOSE BUTTON
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-header,
+.wishlisthero-popup-display-container .wishlist-hero-header {
+  background: #FAF8F5 !important;
+  border-bottom: 1px solid #ECE7E1 !important;
+  padding: 18px 24px !important;
+  position: relative !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-header-title,
+.wishlisthero-popup-display-container .wishlist-hero-header-title {
+  color: #201747 !important;
+  font-family: inherit !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-header-title svg,
+.wishlisthero-popup-display-container .wishlist-hero-header-title svg {
+  color: #201747 !important;
+  fill: #201747 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-header-close,
+.wishlisthero-popup-display-container .wishlist-hero-header-close {
+  position: absolute !important;
+  top: 50% !important;
+  right: 18px !important;
+  transform: translateY(-50%) !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  color: #201747 !important;
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-header-close:hover,
+.wishlisthero-popup-display-container .wishlist-hero-header-close:hover {
+  background: #ECE7E1 !important;
+  color: #150E30 !important;
+  transform: translateY(-50%) rotate(90deg) !important;
+}
+
+/* ==========================================================================
+   3. TOP ACTION BAR (SEND EMAIL & SHARE)
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-footer,
+.wishlisthero-popup-display-container .wishlist-hero-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: 12px 24px !important;
+  background: #FAF8F5 !important;
+  border-bottom: 1px solid #ECE7E1 !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-footer > div,
+.wishlisthero-popup-display-container .wishlist-hero-footer > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn,
+.wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn,
+#wishlisthero-popup-display-container .wishlist-hero-footer-share-btn,
+.wishlisthero-popup-display-container .wishlist-hero-footer-share-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 7px 18px !important;
+  border: 1px solid #201747 !important;
+  border-radius: 99px !important;
+  background: #FFFFFF !important;
+  color: #201747 !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 4px rgba(32, 23, 71, 0.04) !important;
+  transition: all 0.25s ease !important;
+  float: none !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn svg,
+.wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn svg,
+#wishlisthero-popup-display-container .wishlist-hero-footer-share-btn svg,
+.wishlisthero-popup-display-container .wishlist-hero-footer-share-btn svg {
+  width: 13px !important;
+  height: 13px !important;
+  fill: currentColor !important;
+  color: currentColor !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn:hover,
+.wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn:hover,
+#wishlisthero-popup-display-container .wishlist-hero-footer-share-btn:hover,
+.wishlisthero-popup-display-container .wishlist-hero-footer-share-btn:hover {
+  background: #201747 !important;
+  color: #FFFFFF !important;
+  border-color: #201747 !important;
+  box-shadow: 0 4px 12px rgba(32, 23, 71, 0.15) !important;
+}
+
+/* ==========================================================================
+   4. PRODUCT CARD CONTAINER & LAYOUT
+   ========================================================================== */
+#wishlisthero-popup-display-container #scroll-dialog-description,
+.wishlisthero-popup-display-container #scroll-dialog-description,
+.wishlist-hero-shared-page,
+.wishlisthero-customer-view-listing {
+  padding: 16px 20px !important;
+  background: #FFFFFF !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card,
+.wishlisthero-popup-display-container .wishlist-hero-list-card,
+.wishlist-hero-list-card {
+  padding: 8px !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root,
+.wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root,
+.wishlist-hero-list-card .MuiCard-root {
+  border: 1px solid #ECE7E1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 16px rgba(32, 23, 71, 0.05) !important;
+  background: #FFFFFF !important;
+  padding: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+  box-sizing: border-box !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root:hover,
+.wishlist-hero-list-card .MuiCard-root:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(32, 23, 71, 0.1) !important;
+  border-color: #D5CFC7 !important;
+}
+
+/* ==========================================================================
+   5. PRODUCT IMAGE
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-product-image,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-product-image,
+.wishlist-hero-list-card-product-image {
+  border-radius: 10px !important;
+  aspect-ratio: 3 / 4 !important;
+  height: auto !important;
+  min-height: 220px !important;
+  max-height: 380px !important;
+  object-fit: cover !important;
+  background-color: #F8F6F2 !important;
+  margin: 6px 0 12px 0 !important;
+  width: 100% !important;
+  transition: transform 0.3s ease !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root:hover .wishlist-hero-list-card-product-image,
+.wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root:hover .wishlist-hero-list-card-product-image,
+.wishlist-hero-list-card .MuiCard-root:hover .wishlist-hero-list-card-product-image {
+  transform: scale(1.01) !important;
+}
+
+/* ==========================================================================
+   6. PRODUCT TITLE & DATE METADATA
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-header,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-header,
+.wishlist-hero-list-card-header {
+  padding: 0 !important;
+  margin-bottom: 6px !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-header-product-name,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-header-product-name,
+.wishlist-hero-list-card-header-product-name {
+  color: #201747 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  min-height: 2.8em !important;
+  transition: color 0.2s ease !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-header-product-name:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-header-product-name:hover,
+.wishlist-hero-list-card-header-product-name:hover {
+  color: #C5A467 !important;
+}
+
+/* Hide raw technical date stamp (e.g. "30 Nov 2026") for editorial luxury feel */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-header-added-on,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-header-added-on,
+.wishlist-hero-list-card-header-added-on {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. PRICE STYLING (REMOVE BLUE #007bff -> DEEP ROYAL NAVY)
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-product-price,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-product-price,
+#wishlisthero-popup-display-container .wishlist-hero-price-update,
+.wishlisthero-popup-display-container .wishlist-hero-price-update,
+#wishlisthero-popup-display-container .wishlist-hero-price-update span,
+.wishlisthero-popup-display-container .wishlist-hero-price-update span,
+#wishlisthero-popup-display-container .money,
+.wishlisthero-popup-display-container .money,
+.wishlist-hero-list-card-product-price,
+.wishlist-hero-price-update,
+.wishlist-hero-price-update span {
+  color: #201747 !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  padding: 4px 0 10px 0 !important;
+  text-align: left !important;
+}
+
+/* ==========================================================================
+   8. CARD FOOTER: "ADD TO CART" & DELETE TRASH BUTTON
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer,
+.wishlist-hero-list-card-footer {
+  padding: 4px 0 0 0 !important;
+  margin-top: auto !important;
+  border-top: none !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer .MuiButtonGroup-root,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer .MuiButtonGroup-root,
+.wishlist-hero-list-card-footer .MuiButtonGroup-root {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Add to Cart CTA Pill Button */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-to-cart,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-to-cart,
+.wishlist-hero-list-card-footer-add-to-cart {
+  flex: 1 !important;
+  background: #201747 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #201747 !important;
+  border-radius: 99px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  height: 40px !important;
+  line-height: 38px !important;
+  padding: 0 16px !important;
+  box-shadow: 0 2px 8px rgba(32, 23, 71, 0.12) !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-to-cart:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-to-cart:hover,
+.wishlist-hero-list-card-footer-add-to-cart:hover {
+  background: #150E30 !important;
+  border-color: #150E30 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(32, 23, 71, 0.22) !important;
+}
+
+/* Refined Trash/Delete Button */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete,
+.wishlist-hero-list-card-footer-delete {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: #FAF8F5 !important;
+  border: 1px solid #EAE6DF !important;
+  color: #8A8275 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete:hover,
+.wishlist-hero-list-card-footer-delete:hover {
+  background: #FEE2E2 !important;
+  border-color: #FCA5A5 !important;
+  color: #DC2626 !important;
+  transform: scale(1.05) !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete svg,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete svg,
+.wishlist-hero-list-card-footer-delete svg {
+  width: 17px !important;
+  height: 17px !important;
+  fill: currentColor !important;
+  color: currentColor !important;
+}
+
+/* ==========================================================================
+   9. BOTTOM BULK ACTIONS (ADD ALL TO CART & REMOVE ALL)
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-footer,
+.wishlisthero-popup-display-container .wishlist-hero-list-footer,
+.wishlist-hero-list-footer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 16px 24px !important;
+  border-top: 1px solid #ECE7E1 !important;
+  background: #FAF8F5 !important;
+  margin: 0 !important;
+}
+
+/* Add All to Cart */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog,
+.wishlist-hero-list-card-footer-add-all-to-cart-dialog {
+  background: #201747 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #201747 !important;
+  border-radius: 99px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  padding: 10px 22px !important;
+  line-height: 1.4 !important;
+  box-shadow: 0 2px 8px rgba(32, 23, 71, 0.12) !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog:hover,
+.wishlist-hero-list-card-footer-add-all-to-cart-dialog:hover {
+  background: #C5A467 !important;
+  border-color: #C5A467 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(197, 164, 103, 0.3) !important;
+}
+
+/* Remove All From Wishlist */
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all,
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog,
+.wishlist-hero-list-card-footer-delete-all,
+.wishlist-hero-list-card-footer-delete-all-dialog {
+  background: transparent !important;
+  color: #8A8275 !important;
+  border: 1px solid #D5CFC7 !important;
+  border-radius: 99px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  padding: 9px 18px !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  margin: 0 !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all:hover,
+#wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog:hover,
+.wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog:hover,
+.wishlist-hero-list-card-footer-delete-all:hover,
+.wishlist-hero-list-card-footer-delete-all-dialog:hover {
+  background: #FEE2E2 !important;
+  border-color: #EF4444 !important;
+  color: #DC2626 !important;
+}
+
+/* ==========================================================================
+   10. EMPTY STATE
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-list-no-items-content,
+.wishlisthero-popup-display-container .wishlist-hero-list-no-items-content {
+  padding: 48px 24px !important;
+  text-align: center !important;
+}
+
+#wishlisthero-popup-display-container .wishlist-hero-list-no-items-text,
+.wishlisthero-popup-display-container .wishlist-hero-list-no-items-text {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: #201747 !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* ==========================================================================
+   11. NOTIFICATION SNACKBAR / TOASTS
+   ========================================================================== */
+#wishlisthero-popup-display-container .wishlist-hero-add-to-cart-notification .MuiSnackbarContent-root,
+.wishlisthero-popup-display-container .wishlist-hero-add-to-cart-notification .MuiSnackbarContent-root,
+#wishlisthero-popup-display-container .wishlist-hero-removed-product-notification .MuiSnackbarContent-root,
+.wishlisthero-popup-display-container .wishlist-hero-removed-product-notification .MuiSnackbarContent-root {
+  background: #201747 !important;
+  color: #FFFFFF !important;
+  border-radius: 99px !important;
+  box-shadow: 0 8px 24px rgba(32, 23, 71, 0.25) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 8px 20px !important;
+}
+
+/* ==========================================================================
+   12. CONFIRMATION DIALOGS & POPUPS (CLEAR/DELETE/SHARE/EMAIL)
+   ========================================================================== */
+.MuiDialog-root .wishlist-hero-share-header,
+.MuiDialog-root .wishlist-hero-send-email-title {
+  color: #201747 !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.MuiDialog-root .MuiDialogActions-root button {
+  border-radius: 99px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  padding: 8px 18px !important;
+}
+
+/* Primary confirm in popup */
+.MuiDialog-root .MuiDialogActions-root button.MuiButton-contained,
+.MuiDialog-root .MuiDialogActions-root button:not(.MuiButton-text):last-child {
+  background: #201747 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #201747 !important;
+}
+
+.MuiDialog-root .MuiDialogActions-root button.MuiButton-contained:hover,
+.MuiDialog-root .MuiDialogActions-root button:not(.MuiButton-text):last-child:hover {
+  background: #150E30 !important;
+  border-color: #150E30 !important;
+}
+
+/* ==========================================================================
+   13. MOBILE RESPONSIVENESS
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+  #wishlisthero-popup-display-container .MuiDialog-paper,
+  .wishlisthero-popup-display-container .MuiDialog-paper {
+    margin: 10px !important;
+    width: calc(100% - 20px) !important;
+    max-height: calc(100% - 20px) !important;
+    border-radius: 14px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-header,
+  .wishlisthero-popup-display-container .wishlist-hero-header {
+    padding: 14px 16px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-header-title,
+  .wishlisthero-popup-display-container .wishlist-hero-header-title {
+    font-size: 15px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-footer,
+  .wishlisthero-popup-display-container .wishlist-hero-footer {
+    padding: 10px 16px !important;
+    gap: 8px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn,
+  .wishlisthero-popup-display-container .wishlist-hero-footer-send-email-btn,
+  #wishlisthero-popup-display-container .wishlist-hero-footer-share-btn,
+  .wishlisthero-popup-display-container .wishlist-hero-footer-share-btn {
+    padding: 6px 14px !important;
+    font-size: 10px !important;
+  }
+
+  #wishlisthero-popup-display-container #scroll-dialog-description,
+  .wishlisthero-popup-display-container #scroll-dialog-description {
+    padding: 12px 14px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-list-card,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card {
+    padding: 6px 0 !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card .MuiCard-root {
+    padding: 12px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-list-card-product-image,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card-product-image {
+    min-height: 200px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-list-footer,
+  .wishlisthero-popup-display-container .wishlist-hero-list-footer {
+    padding: 14px 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  #wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card-footer-add-all-to-cart-dialog,
+  #wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all,
+  #wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog,
+  .wishlisthero-popup-display-container .wishlist-hero-list-card-footer-delete-all-dialog {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}

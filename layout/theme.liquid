@@ -203,6 +203,7 @@
     }
   </style>
   {{ 'main.css' | asset_url | stylesheet_tag: preload: true }}
+  {{ 'wishlist-custom.css' | asset_url | stylesheet_tag }}
   {% comment %} {{ 'collections.css' | asset_url | stylesheet_tag }} {% endcomment %}
    {% if request.page_type == 'collection' or request.page_type == 'search' %}
     {{ 'collections.css' | asset_url | stylesheet_tag }}
