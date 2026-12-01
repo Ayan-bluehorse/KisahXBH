@@ -25,7 +25,7 @@
   }
 
   function getCardStep(track) {
-    var cards = track.querySelectorAll(':scope > .helium-card-wrapper');
+    var cards = track.querySelectorAll(':scope > .helium-card-wrapper, :scope > li');
     var firstVisible = null;
     for (var i = 0; i < cards.length; i++) {
       if (
@@ -76,10 +76,11 @@
       viewport.appendChild(nextBtn);
     }
 
-    if (viewport.dataset.kisahRecBound === '1') {
+    if (track.dataset.kisahRecTrackBound === '1') {
+      if (viewport._kisahRecUpdate) requestAnimationFrame(viewport._kisahRecUpdate);
       return;
     }
-    viewport.dataset.kisahRecBound = '1';
+    track.dataset.kisahRecTrackBound = '1';
 
     function updateArrows() {
       var canScroll = track.scrollWidth > track.clientWidth + 4;

@@ -894,16 +894,20 @@ display: block !important;
   font-family: var(--heading-font-family) !important;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root {
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations {
   overflow: visible;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport {
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations > .kisah-rec-viewport {
   position: relative;
   width: 100%;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track {
+/* Apply horizontal flex layout immediately in pure CSS (before JS runs or if Helium re-renders) */
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track {
   display: flex !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
@@ -924,11 +928,21 @@ display: block !important;
   box-sizing: border-box;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track::-webkit-scrollbar {
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container::-webkit-scrollbar,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track::-webkit-scrollbar,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid::-webkit-scrollbar,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track::-webkit-scrollbar {
   display: none;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track > .helium-card-wrapper {
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container > li,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container > .helium-card-wrapper,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track > li,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track > .helium-card-wrapper,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid > li,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid > .helium-card-wrapper,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track > li,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track > .helium-card-wrapper {
   flex: 0 0 calc((100% - 12px) / 2.2) !important;
   width: calc((100% - 12px) / 2.2) !important;
   max-width: calc((100% - 12px) / 2.2) !important;
@@ -936,9 +950,11 @@ display: block !important;
   grid-column: unset !important;
   grid-row: unset !important;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
-#content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track > .helium-card-wrapper > product-block {
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track > .helium-card-wrapper > product-block,
+#content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container > li > product-block {
   width: 100%;
   display: block;
 }
@@ -987,11 +1003,21 @@ display: block !important;
 }
 
 @media (min-width: 768px) {
-  #content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track {
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track {
     gap: 16px !important;
   }
 
-  #content [id*="apps_UFMwwi"] .helium-custom-recommendations.kisah-rec-slider-root > .kisah-rec-viewport > ul.kisah-rec-track > .helium-card-wrapper {
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container > li,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-grid-container > .helium-card-wrapper,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track > li,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.helium-rec-slider-track > .helium-card-wrapper,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid > li,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.product-grid > .helium-card-wrapper,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track > li,
+  #content [id*="apps_UFMwwi"] .helium-custom-recommendations ul.kisah-rec-track > .helium-card-wrapper {
     flex: 0 0 calc((100% - 48px) / 4) !important;
     width: calc((100% - 48px) / 4) !important;
     max-width: calc((100% - 48px) / 4) !important;
