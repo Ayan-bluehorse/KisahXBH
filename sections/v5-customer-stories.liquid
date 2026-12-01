@@ -57,11 +57,10 @@
               <div class="ks-photo">
                 {%- if story_img != blank -%}
                   <img 
-                    src="{{ story_img | image_url: width: 720 }}"
+                    src="{{ story_img | image_url: width: 540 }}"
                     srcset="{{ story_img | image_url: width: 360 }} 360w,
-                            {{ story_img | image_url: width: 540 }} 540w,
-                            {{ story_img | image_url: width: 720 }} 720w"
-                    sizes="(max-width: 768px) 85vw, (max-width: 1200px) 45vw, 360px"
+                            {{ story_img | image_url: width: 540 }} 540w"
+                    sizes="(max-width: 768px) 300px, 340px"
                     alt="{{ block.settings.title | escape }}" 
                     width="360" 
                     height="360" 

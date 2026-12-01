@@ -17,7 +17,8 @@
   opacity: 1 !important;
 }
 @media screen and (max-width: 768px) {
-  .new-home-page-banner .banner-image-sec .mob-img {
+  .new-home-page-banner .banner-image-sec .mob-img,
+  .new-home-page-banner .banner-image-sec .banner-picture-img {
     display: block !important;
     width: 100% !important;
     height: auto !important;
@@ -29,7 +30,8 @@
   }
 }
 @media screen and (min-width: 769px) {
-  .new-home-page-banner .banner-image-sec .desk-img {
+  .new-home-page-banner .banner-image-sec .desk-img,
+  .new-home-page-banner .banner-image-sec .banner-picture-img {
     display: block !important;
     width: 100% !important;
     height: auto !important;
@@ -161,14 +163,30 @@
            <div class="slide wrapping-content" id="block-{{block.id}}">
              {% if block.type == 'slide_banner_dual_button' %}
                 <div class="desk-mob-img-wrap dual-button-wrap" id="dual-wrap-{{block.id}}" style="position:relative;display:block;">
-                 {% if block.settings.mob-img != blank %}
+                 {% if block.settings.mob-img != blank and block.settings.desk-img != blank %}
+                   <picture class="banner-picture">
+                     <source
+                       media="(min-width: 769px)"
+                       srcset="{{ block.settings.desk-img | image_url: width: 800 }} 800w, {{ block.settings.desk-img | image_url: width: 1000 }} 1000w, {{ block.settings.desk-img | image_url: width: 1400 }} 1400w"
+                       sizes="100vw"
+                     >
+                     <img
+                       src="{{ block.settings.mob-img | image_url: width: 600 }}"
+                       srcset="{{ block.settings.mob-img | image_url: width: 320 }} 320w, {{ block.settings.mob-img | image_url: width: 420 }} 420w, {{ block.settings.mob-img | image_url: width: 600 }} 600w"
+                       sizes="100vw"
+                       width="{{ block.settings.mob-img.width | default: 800 }}"
+                       height="{{ block.settings.mob-img.height | default: 1067 }}"
+                       alt="{{ block.settings.mob-img.alt | default: block.settings.desk-img.alt | escape }}"
+                       class="banner-picture-img"
+                       loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
+                       fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
+                       decoding="async"
+                     >
+                   </picture>
+                 {% elsif block.settings.mob-img != blank %}
                    <img
-                     src="{{ block.settings.mob-img | image_url: width: 800 }}"
-                     srcset="
-                       {{ block.settings.mob-img | image_url: width: 320 }} 320w,
-                       {{ block.settings.mob-img | image_url: width: 420 }} 420w,
-                       {{ block.settings.mob-img | image_url: width: 600 }} 600w
-                     "
+                     src="{{ block.settings.mob-img | image_url: width: 600 }}"
+                     srcset="{{ block.settings.mob-img | image_url: width: 320 }} 320w, {{ block.settings.mob-img | image_url: width: 420 }} 420w, {{ block.settings.mob-img | image_url: width: 600 }} 600w"
                      sizes="(max-width: 768px) 100vw"
                      width="{{ block.settings.mob-img.width | default: 800 }}"
                      height="{{ block.settings.mob-img.height | default: 1067 }}"
@@ -178,16 +196,10 @@
                      fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
                      decoding="async"
                    >
-                 {% endif %}
-                 
-                 {% if block.settings.desk-img != blank %}
+                 {% elsif block.settings.desk-img != blank %}
                    <img
-                     src="{{ block.settings.desk-img | image_url: width: 2000 }}"
-                     srcset="
-                       {{ block.settings.desk-img | image_url: width: 800 }} 800w,
-                       {{ block.settings.desk-img | image_url: width: 1000 }} 1000w,
-                       {{ block.settings.desk-img | image_url: width: 1400 }} 1400w
-                     "
+                     src="{{ block.settings.desk-img | image_url: width: 1400 }}"
+                     srcset="{{ block.settings.desk-img | image_url: width: 800 }} 800w, {{ block.settings.desk-img | image_url: width: 1000 }} 1000w, {{ block.settings.desk-img | image_url: width: 1400 }} 1400w"
                      sizes="(min-width: 769px) 100vw"
                      width="{{ block.settings.desk-img.width | default: 2000 }}"
                      height="{{ block.settings.desk-img.height | default: 989 }}"
@@ -214,41 +226,53 @@
                {% if block.settings.link != blank %}
                   <a href="{{ block.settings.link }}" aria-label="Banner Url">
               {% endif %}
-               {% if block.settings.mob-img != blank %}
-              <img
-               src="{{ block.settings.mob-img | image_url: width: 800 }}"
-                  srcset="
-                {{ block.settings.mob-img | image_url: width: 320 }} 320w,
-                {{ block.settings.mob-img | image_url: width: 420 }} 420w,
-                {{ block.settings.mob-img | image_url: width: 600 }} 600w"
-                 sizes="(max-width: 768px) 100vw"
-                  width="{{ block.settings.mob-img.width | default: 800 }}"
-                 height="{{ block.settings.mob-img.height | default: 1067 }}"
-                 alt="{{ block.settings.mob-img.alt | escape }}"
-                class="mob-img"
-                loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
-                fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
-                decoding="async"
-                />
-          {% endif %}
-          
-           {% if block.settings.desk-img != blank %}
-            <img
-               src="{{ block.settings.desk-img | image_url: width: 2000 }}"
-               srcset="
-                 {{ block.settings.desk-img | image_url: width: 800 }} 800w,
-                 {{ block.settings.desk-img | image_url: width: 1000 }} 1000w,
-                 {{ block.settings.desk-img | image_url: width: 1400 }} 1400w"
-                 sizes="(min-width: 769px) 100vw"
-                 width="{{ block.settings.desk-img.width | default: 2000 }}"
-                 height="{{ block.settings.desk-img.height | default: 989 }}"
-                 alt="{{ block.settings.desk-img.alt | escape }}"
-                 class="desk-img"
-                 loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
-                fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
-                decoding="async"
-             />
-            {% endif %}
+               {% if block.settings.mob-img != blank and block.settings.desk-img != blank %}
+                 <picture class="banner-picture">
+                   <source
+                     media="(min-width: 769px)"
+                     srcset="{{ block.settings.desk-img | image_url: width: 800 }} 800w, {{ block.settings.desk-img | image_url: width: 1000 }} 1000w, {{ block.settings.desk-img | image_url: width: 1400 }} 1400w"
+                     sizes="100vw"
+                   >
+                   <img
+                     src="{{ block.settings.mob-img | image_url: width: 600 }}"
+                     srcset="{{ block.settings.mob-img | image_url: width: 320 }} 320w, {{ block.settings.mob-img | image_url: width: 420 }} 420w, {{ block.settings.mob-img | image_url: width: 600 }} 600w"
+                     sizes="100vw"
+                     width="{{ block.settings.mob-img.width | default: 800 }}"
+                     height="{{ block.settings.mob-img.height | default: 1067 }}"
+                     alt="{{ block.settings.mob-img.alt | default: block.settings.desk-img.alt | escape }}"
+                     class="banner-picture-img"
+                     loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
+                     fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
+                     decoding="async"
+                   />
+                 </picture>
+               {% elsif block.settings.mob-img != blank %}
+                 <img
+                   src="{{ block.settings.mob-img | image_url: width: 600 }}"
+                   srcset="{{ block.settings.mob-img | image_url: width: 320 }} 320w, {{ block.settings.mob-img | image_url: width: 420 }} 420w, {{ block.settings.mob-img | image_url: width: 600 }} 600w"
+                   sizes="(max-width: 768px) 100vw"
+                   width="{{ block.settings.mob-img.width | default: 800 }}"
+                   height="{{ block.settings.mob-img.height | default: 1067 }}"
+                   alt="{{ block.settings.mob-img.alt | escape }}"
+                   class="mob-img"
+                   loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
+                   fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
+                   decoding="async"
+                 />
+               {% elsif block.settings.desk-img != blank %}
+                 <img
+                   src="{{ block.settings.desk-img | image_url: width: 1400 }}"
+                   srcset="{{ block.settings.desk-img | image_url: width: 800 }} 800w, {{ block.settings.desk-img | image_url: width: 1000 }} 1000w, {{ block.settings.desk-img | image_url: width: 1400 }} 1400w"
+                   sizes="(min-width: 769px) 100vw"
+                   width="{{ block.settings.desk-img.width | default: 2000 }}"
+                   height="{{ block.settings.desk-img.height | default: 989 }}"
+                   alt="{{ block.settings.desk-img.alt | escape }}"
+                   class="desk-img"
+                   loading="{% if is_lcp %}eager{% else %}lazy{% endif %}"
+                   fetchpriority="{% if is_lcp %}high{% else %}low{% endif %}"
+                   decoding="async"
+                 />
+               {% endif %}
                 {% if block.settings.link != blank %}
                  </a>
                  {% endif %}

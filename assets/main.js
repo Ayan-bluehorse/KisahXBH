@@ -2745,6 +2745,12 @@ const MediaGallery = class extends HTMLElement {
     const strMediaId = mediaId.toString();
     const mediaEl = this.mainImageContainer.querySelector(`[data-media-id="${strMediaId}"]`);
 
+    if (mediaEl && typeof theme.manuallyLoadImages === 'function') {
+      theme.manuallyLoadImages(mediaEl);
+      if (mediaEl.nextElementSibling) theme.manuallyLoadImages(mediaEl.nextElementSibling);
+      if (mediaEl.previousElementSibling) theme.manuallyLoadImages(mediaEl.previousElementSibling);
+    }
+
     if (scrollToItem) {
       // slideshow (if visible)
       if (this.slideshow.hasAttribute('loaded') && this.slideshow.offsetParent) {

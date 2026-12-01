@@ -647,11 +647,15 @@
                   {%- endif -%}
 
                   {%- liquid
+                    assign next_slide = initial_slide | plus: 1
                     if forloop.index0 == initial_slide
                       assign loading = 'eager'
                       assign fetchpriority = 'high'
-                    else
+                    elsif forloop.index0 == next_slide
                       assign loading = 'lazy'
+                      assign fetchpriority = 'auto'
+                    else
+                      assign loading = 'manual'
                       assign fetchpriority = 'auto'
                     endif
 
@@ -900,15 +904,11 @@
                   <a class="show-gallery" href="{{ media.preview_image | image_url: width: zoom_size }}">
                 {%- endif -%}
                 {%- liquid
-                  if forloop.index < 4
-                    assign loading = 'eager'
-                  else
-                    assign loading = 'lazy'
-                  endif
-
                   if forloop.first
+                    assign loading = 'eager'
                     assign fetchpriority = 'high'
                   else
+                    assign loading = 'lazy'
                     assign fetchpriority = 'auto'
                   endif
 

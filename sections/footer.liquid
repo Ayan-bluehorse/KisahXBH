@@ -448,8 +448,10 @@
 </div>
  <div class="bottom-image-footer">
    <p class="bottom-image-text">{{ section.settings.bottom-text }}</p>
-    <img src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/kisha_footer-desk.png?v=1740717917" class="desktop-footer-img" width="100%" height="300" alt="footer">
-    <img src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/kisha-mobile-footer_1.png?v=1740717917" class="mobile-footer-img" width="100%" height="300" alt="footer">
+   <picture>
+     <source media="(min-width: 768px)" srcset="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/kisha_footer-desk.png?v=1740717917&width=1200">
+     <img src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/kisha-mobile-footer_1.png?v=1740717917&width=750" class="footer-banner-img" width="100%" height="300" alt="footer" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;">
+   </picture>
 </div>
 
 <style>
