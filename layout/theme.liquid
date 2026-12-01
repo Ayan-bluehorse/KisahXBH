@@ -156,10 +156,18 @@
   <!-- Gokwik theme code start -->
     {% render 'gokwik' %}
  <!-- Gokwik theme code End -->
-  <link rel="stylesheet" href="{{ 'slick.css' | asset_url }}" type="text/css" media="print" onload="this.media='all'"/>
-  <noscript><link rel="stylesheet" href="{{ 'slick.css' | asset_url }}" type="text/css"/></noscript>
-  <link rel="stylesheet" href="{{ 'slick-theme.css' | asset_url }}" type="text/css" media="print" onload="this.media='all'"/>
-  <noscript><link rel="stylesheet" href="{{ 'slick-theme.css' | asset_url }}" type="text/css"/></noscript>
+  {%- liquid
+    assign load_slick_assets = false
+    if template.name == 'index' or request.page_type == 'product' or request.page_type == 'page' or request.page_type == 'blog' or request.page_type == 'article' or template.suffix != blank
+      assign load_slick_assets = true
+    endif
+  -%}
+  {%- if load_slick_assets -%}
+    <link rel="stylesheet" href="{{ 'slick.css' | asset_url }}" type="text/css" media="print" onload="this.media='all'"/>
+    <noscript><link rel="stylesheet" href="{{ 'slick.css' | asset_url }}" type="text/css"/></noscript>
+    <link rel="stylesheet" href="{{ 'slick-theme.css' | asset_url }}" type="text/css" media="print" onload="this.media='all'"/>
+    <noscript><link rel="stylesheet" href="{{ 'slick-theme.css' | asset_url }}" type="text/css"/></noscript>
+  {%- endif -%}
   {%- render 'doc-head-core' -%}
   {%- render 'doc-head-social' -%}
 
@@ -170,31 +178,23 @@
   {%- liquid
     assign base_font = settings.type_base_font
     assign base_font_bold = base_font | font_modify: 'weight', 'bolder'
-    assign base_font_medium = base_font | font_modify: 'weight', '500'
     assign base_font_italic = base_font | font_modify: 'style', 'italic'
     assign base_font_bold_italic = base_font_bold | font_modify: 'style', 'italic'
     assign heading_font = settings.type_heading_font
-    assign heading_font_500 = heading_font | font_modify: 'weight', '500'
-    assign heading_font_600 = heading_font | font_modify: 'weight', '600'
     assign heading_font_bold = heading_font | font_modify: 'weight', 'bolder'
     assign logo_font = settings.type_logo_font
     assign nav_font = settings.type_nav_font
-    assign nav_font_600 = nav_font | font_modify: 'weight', '600'
   -%}
 
   <style>
     {{- base_font | font_face: font_display: 'swap' -}}
     {{- base_font_bold | font_face: font_display: 'swap' -}}
-    {{- base_font_medium | font_face: font_display: 'swap' -}}
     {{- base_font_italic | font_face: font_display: 'swap' -}}
     {{- base_font_bold_italic | font_face: font_display: 'swap' -}}
     {{- heading_font | font_face: font_display: 'swap' -}}
-    {{- heading_font_500 | font_face: font_display: 'swap' -}}
-    {{- heading_font_600 | font_face: font_display: 'swap' -}}
     {{- heading_font_bold | font_face: font_display: 'swap' -}}
     {{- logo_font | font_face: font_display: 'swap' -}}
     {{- nav_font | font_face: font_display: 'swap' -}}
-    {{- nav_font_600 | font_face: font_display: 'swap' -}}
     {%- render 'doc-head-styles' -%}
     html, body {
       overflow-x: clip;
@@ -232,10 +232,6 @@
 
   {%- unless heading_font.system? -%}
     <link rel="preload" as="font" href="{{ heading_font | font_url }}" type="font/woff2" crossorigin>
-    {%- assign heading_font_bold = heading_font | font_modify: 'weight', 'bolder' -%}
-    {%- if heading_font_bold -%}
-      <link rel="preload" as="font" href="{{ heading_font_bold | font_url }}" type="font/woff2" crossorigin>
-    {%- endif -%}
   {%- endunless -%}
 
   <script>
@@ -436,7 +432,9 @@
 </script>
 
    <script src="{{ 'jquery-3.7.1.min.js' | asset_url }}" defer></script>
-   <script src="{{ 'slick.js' | asset_url }}" defer></script>
+   {%- if load_slick_assets -%}
+     <script src="{{ 'slick.js' | asset_url }}" defer></script>
+   {%- endif -%}
    
 
   <script>
