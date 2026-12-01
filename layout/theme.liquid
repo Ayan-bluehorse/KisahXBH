@@ -895,6 +895,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const grid = document.querySelector('.product-grid');
   if(!grid) return;
+  // Never hijack Helium recommendation sliders/grids (Helium manages its own cutsize filter)
+  if (grid.classList.contains('helium-custom-recommendations') || grid.closest('.helium-custom-recommendations') || grid.closest('[id*="apps_UFMwwi"]')) return;
 
   function processProducts() {
     const cards = Array.from(grid.querySelectorAll('.product-block'));
@@ -911,9 +913,11 @@ document.addEventListener("DOMContentLoaded", function () {
       // mark processed
       card.dataset.processed = "true";
 
+      const rowItem = (card.parentElement && card.parentElement.parentElement === grid) ? card.parentElement : card;
+
       if(total <= 0){
         card.classList.add('out-of-stock');
-        card.style.display = "none";
+        rowItem.style.display = "none";
         return;
       }
 
@@ -921,9 +925,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if(unavailablePercent > 50){
         card.classList.add('low-stock');
-        lowStockProducts.push(card);
+        if (rowItem.parentElement === grid) {
+          lowStockProducts.push(rowItem);
+        }
       } else {
-        normalProducts.push(card);
+        normalProducts.push(rowItem);
       }
     });
 
