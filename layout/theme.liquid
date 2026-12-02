@@ -218,6 +218,14 @@
       content-visibility: auto;
       contain-intrinsic-size: auto 500px;
     }
+    html.kisah-lite-mode [data-cc-animate] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    html.kisah-lite-mode .product-block__image--secondary:not(.product-block__image--active) {
+      display: none !important;
+    }
   </style>
   {{ 'main.css' | asset_url | stylesheet_tag: preload: true }}
   {{ 'wishlist-custom.css' | asset_url | stylesheet_tag }}
@@ -369,9 +377,19 @@
 
   {{ content_for_header }}
 
-  <!-- Third-party App Interaction Delay Optimizer (protects first-tap INP on low-end devices) -->
+  <!-- Third-party App Interaction Delay Optimizer (protects first-tap INP & slow networks) -->
   <script>
     (function() {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var saveData = !!(conn && conn.saveData);
+      var slowNet = !!(conn && /2g|3g/i.test(conn.effectiveType || ''));
+      var lowRam = !!(navigator.deviceMemory && navigator.deviceMemory <= 2);
+      var isLite = saveData || slowNet || lowRam;
+      window.__kisah_lite_mode = isLite;
+      if (isLite) {
+        document.documentElement.classList.add('kisah-lite-mode');
+      }
+
       var loaded = false;
       function triggerAppDelay() {
         if (loaded) return;
@@ -379,21 +397,23 @@
         if (window.requestIdleCallback) {
           window.requestIdleCallback(function() {
             window.dispatchEvent(new Event('kisah:delayed-apps-trigger'));
-          }, { timeout: 2500 });
+          }, { timeout: isLite ? 3500 : 2500 });
         } else {
           setTimeout(function() {
             window.dispatchEvent(new Event('kisah:delayed-apps-trigger'));
           }, 300);
         }
       }
+      var postLoadDelay = isLite ? 4500 : 2000;
+      var fallbackDelay = isLite ? 7000 : 4500;
       if (document.readyState === 'complete') {
-        setTimeout(triggerAppDelay, 2000);
+        setTimeout(triggerAppDelay, postLoadDelay);
       } else {
         window.addEventListener('load', function() {
-          setTimeout(triggerAppDelay, 2000);
+          setTimeout(triggerAppDelay, postLoadDelay);
         }, { once: true });
       }
-      setTimeout(triggerAppDelay, 4500);
+      setTimeout(triggerAppDelay, fallbackDelay);
     })();
   </script>
 
