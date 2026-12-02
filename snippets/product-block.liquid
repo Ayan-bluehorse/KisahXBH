@@ -144,7 +144,7 @@ Parameters:
                     endfor
                   -%}
                   <div class="product-block__image product-block__image--primary product-block__image--active" data-media-id="{{ primary_media.id }}">
-                    {%- render 'image' with primary_media.preview_image, loading: loading, fetchpriority: fetchpriority, size_cols_mobile: 2, size_cols_desktop: size_cols_desktop, custom_aspect_ratio: custom_aspect_ratio, custom_crop: custom_crop -%}
+                    {%- render 'image' with primary_media.preview_image, loading: loading, fetchpriority: fetchpriority, size_cols_mobile: 2, size_cols_desktop: size_cols_desktop, widths: '240, 340, 480, 600', custom_aspect_ratio: custom_aspect_ratio, custom_crop: custom_crop -%}
                   </div>
                   {%- if secondary_media != blank -%}
                     <div class="product-block__image product-block__image--secondary product-block__image--show-on-hover"
@@ -158,7 +158,9 @@ Parameters:
                           {{ secondary_media.preview_image | image_url: width: 600 }} 600w
                         " sizes="(min-width: 1440px) 360px, (min-width: 768px) 25vw, 50vw">
                         <img
-                          src="{{ secondary_media.preview_image | image_url: width: 480 }}"
+                          src="{{ secondary_media.preview_image | image_url: width: 360 }}"
+                          srcset="{{ secondary_media.preview_image | image_url: width: 240 }} 240w, {{ secondary_media.preview_image | image_url: width: 360 }} 360w"
+                          sizes="50vw"
                           alt="{{ secondary_media.preview_image.alt | default: product.title | escape }}"
                           loading="lazy"
                           decoding="async"
@@ -171,7 +173,7 @@ Parameters:
                   {%- endif -%}
                 {%- else -%}
                   <div class="product-block__image product-block__image--primary product-block__image--active" data-media-id="{{ product.featured_media.id }}">
-                    {%- render 'image' with product.featured_media.preview_image, loading: loading, fetchpriority: fetchpriority, size_cols_mobile: 2, size_cols_desktop: size_cols_desktop, custom_aspect_ratio: custom_aspect_ratio, custom_crop: custom_crop -%}
+                    {%- render 'image' with product.featured_media.preview_image, loading: loading, fetchpriority: fetchpriority, size_cols_mobile: 2, size_cols_desktop: size_cols_desktop, widths: '240, 340, 480, 600', custom_aspect_ratio: custom_aspect_ratio, custom_crop: custom_crop -%}
                   </div>
                 {%- endif -%}
               </div>
