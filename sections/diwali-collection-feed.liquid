@@ -179,7 +179,7 @@
     {%- if section.settings.show_filter_tabs -%}
       <div class="diwali-feed-tabs-{{ sid }}" role="tablist">
         {%- if section.settings.show_all_styles_tab -%}
-          <a href="#all-diwali-styles" class="diwali-feed-tab-{{ sid }} is-active" data-collection-tab="all" role="tab" aria-selected="true">All Styles</a>
+          <a href="#all-diwali-styles" class="diwali-feed-tab-{{ sid }} is-active" data-collection-tab="all" data-tab-slug="all" role="tab" aria-selected="true">All Styles</a>
         {%- endif -%}
         {%- for block in section.blocks -%}
           {%- if block.type == 'filter_tab' -%}
@@ -192,13 +192,15 @@
               if tab_url == blank
                 assign tab_url = '/collections/all'
               endif
+              assign tab_label = block.settings.title | default: tab_coll.title
+              assign tab_slug = tab_label | handleize
               assign is_first_active = false
               if forloop.first and section.settings.show_all_styles_tab != true
                 assign is_first_active = true
               endif
             -%}
-            <a href="{{ tab_url }}" class="diwali-feed-tab-{{ sid }}{% if is_first_active %} is-active{% endif %}" data-collection-tab="{{ block.settings.collection | default: block.id }}" role="tab" aria-selected="{% if is_first_active %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
-              {{ block.settings.title | default: tab_coll.title }}
+            <a href="{{ tab_url }}" class="diwali-feed-tab-{{ sid }}{% if is_first_active %} is-active{% endif %}" data-collection-tab="{{ block.settings.collection | default: block.id }}" data-tab-slug="{{ tab_slug }}" role="tab" aria-selected="{% if is_first_active %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+              {{ tab_label }}
             </a>
           {%- endif -%}
         {%- endfor -%}
@@ -725,10 +727,35 @@
         });
       }
 
-      // 7. Tabs switching - updates currentCollectionUrl and reloads products + filter drawer
-      function switchTab(tab, shouldScroll) {
+      function updateTabUrl(slug) {
+        if (!slug || !window.history || !window.history.pushState) return;
+        try {
+          var nextUrl = new URL(window.location.href);
+          if (nextUrl.searchParams.get('tab') === slug) return;
+          nextUrl.searchParams.set('tab', slug);
+          nextUrl.hash = '';
+          window.history.pushState({ tabSlug: slug }, '', nextUrl.toString());
+        } catch (err) {
+          // Ignore malformed URLs
+        }
+      }
+
+      function findTabBySlug(slug) {
+        if (!slug) return null;
+        var cleanSlug = String(slug).toLowerCase().trim();
+        return section.querySelector('.diwali-feed-tab-{{ sid }}[data-tab-slug="' + cleanSlug + '"]') ||
+               section.querySelector('.diwali-feed-tab-{{ sid }}[data-collection-tab="' + cleanSlug + '"]');
+      }
+
+      // 7. Tabs switching - updates currentCollectionUrl, browser URL (?tab=...), and reloads products + filter drawer
+      function switchTab(tab, shouldScroll, updateUrl) {
         var key = tab.getAttribute('data-collection-tab') || 'all';
+        var slug = tab.getAttribute('data-tab-slug') || key;
         var url = tab.getAttribute('href');
+
+        if (updateUrl !== false) {
+          updateTabUrl(slug);
+        }
 
         tabs.forEach(function (t) {
           t.classList.remove('is-active');
@@ -782,7 +809,7 @@
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function (e) {
           e.preventDefault();
-          switchTab(tab, true);
+          switchTab(tab, true, true);
         });
       });
 
@@ -790,25 +817,38 @@
       document.addEventListener('click', function (e) {
         var anchor = e.target.closest('a[href*="#diwali-feed"], a[href*="#all-diwali-styles"], a[data-feed-tab]');
         if (anchor && anchor.getAttribute('data-feed-tab')) {
-          var targetTab = section.querySelector('.diwali-feed-tab-{{ sid }}[data-collection-tab="' + anchor.getAttribute('data-feed-tab') + '"]');
+          var targetTab = findTabBySlug(anchor.getAttribute('data-feed-tab'));
           if (targetTab) {
             e.preventDefault();
-            switchTab(targetTab, true);
+            switchTab(targetTab, true, true);
           }
         }
       });
 
-      // Initial hash check
-      if (window.location.hash) {
-        var hashId = window.location.hash.replace('#', '').replace('tab-', '');
-        var initialTab = section.querySelector('.diwali-feed-tab-{{ sid }}[data-collection-tab="' + hashId + '"]');
-        if (initialTab) {
-          switchTab(initialTab, false);
+      // Browser Back/Forward support for ?tab=
+      window.addEventListener('popstate', function () {
+        var params = new URLSearchParams(window.location.search);
+        var tabParam = params.get('tab');
+        var targetTab = tabParam ? findTabBySlug(tabParam) : tabs[0];
+        if (targetTab && !targetTab.classList.contains('is-active')) {
+          switchTab(targetTab, false, false);
         }
-      }
+      });
 
-      // Initial background pre-load of filter drawer
-      loadFilterDrawer(currentCollectionUrl, false);
+      // Initial ?tab= or #hash check
+      var initialParams = new URLSearchParams(window.location.search);
+      var initialQueryTab = initialParams.get('tab');
+      var initialTab = initialQueryTab ? findTabBySlug(initialQueryTab) : null;
+      if (!initialTab && window.location.hash) {
+        var hashId = window.location.hash.replace('#', '').replace('tab-', '');
+        initialTab = findTabBySlug(hashId);
+      }
+      if (initialTab && !initialTab.classList.contains('is-active')) {
+        switchTab(initialTab, false, false);
+      } else {
+        // Initial background pre-load of filter drawer
+        loadFilterDrawer(currentCollectionUrl, false);
+      }
     }
 
     if (document.readyState === 'loading') {
