@@ -109,7 +109,7 @@ Parameters:
   assign pb_total_variants = product.variants.size
 -%}
 
-<product-block id="jump-id{{ product.handle }}" data-product-handle="{{ product.handle }}" data-product-sku="{{ product.variants | map: 'sku' | join: ',' | downcase }}" data-product-title="{{ product.title | escape | downcase }}" data-product-tags="{{ product.tags | join: ',' | downcase }}" data-total="{{ pb_total_variants }}" data-available="{{ pb_available_variants }}" data-total-variants="{{ pb_total_variants }}" data-available-variants="{{ pb_available_variants }}" data-size-s-available="{{ pb_size_s_available }}" data-size-m-available="{{ pb_size_m_available }}" data-size-l-available="{{ pb_size_l_available }}" data-size-xl-available="{{ pb_size_xl_available }}" class="product-block{% if compact %} product-block--compact{% endif %}{% if card_layout == 'landscape' %} product-block--landscape{% endif %}" data-product-id="{{ product.id }}">
+<product-block id="jump-id{{ product.handle }}" data-product-handle="{{ product.handle }}" data-product-sku="{{ product.variants | map: 'sku' | join: ',' | downcase }}" data-product-title="{{ product.title | escape | downcase }}" data-product-tags="{{ product.tags | join: ',' | downcase }}" data-total="{{ pb_total_variants }}" data-available="{{ pb_available_variants }}" data-total-variants="{{ pb_total_variants }}" data-available-variants="{{ pb_available_variants }}" data-size-s-available="{{ pb_size_s_available }}" data-size-m-available="{{ pb_size_m_available }}" data-size-l-available="{{ pb_size_l_available }}" data-size-xl-available="{{ pb_size_xl_available }}"{% if settings.quickbuy_style != 'off' and no_quick_buy_markup != true and no_quick_buy != true %} data-quickbuy-enabled="true" data-quickbuy-scheme="{{ settings.quickbuy_color_scheme }}"{% endif %} class="product-block{% if compact %} product-block--compact{% endif %}{% if card_layout == 'landscape' %} product-block--landscape{% endif %}" data-product-id="{{ product.id }}">
   <div class="block-inner"{% if animate %} data-cc-animate{% endif %}>
     <div class="block-inner-inner">
       {% if product.featured_media %}
@@ -475,14 +475,7 @@ Parameters:
     </div>
   </div>
   
-  {%- if settings.quickbuy_style != 'off' -%}
-    {%- unless no_quick_buy_markup or no_quick_buy -%}
-      <div class="quickbuy-container use-color-scheme use-color-scheme--{{ settings.quickbuy_color_scheme }}">
-        <a href="#" class="close-detail" aria-label="{{ 'accessibility.close' | t }}" tabindex="-1">{% render 'icon-close', stroke_width: 1 %}</a>
-        <div class="inner"></div>
-      </div>
-    {%- endunless -%}
-  {%- endif -%}
+  {%- comment -%} .quickbuy-container is created lazily on click in theme.quickbuy.setBlockHeights to reduce initial DOM nodes {%- endcomment -%}
 </product-block>
 {% comment %}
 

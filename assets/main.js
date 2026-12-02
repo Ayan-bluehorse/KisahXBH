@@ -3510,6 +3510,18 @@ if (theme.settings.quickbuyStyle !== 'off') {
     },
 
     setBlockHeights: (block) => {
+      // Lazily create .quickbuy-container on demand to avoid bloating initial DOM across grids
+      if (block && block.dataset && block.dataset.quickbuyEnabled === 'true' && !block.querySelector('.quickbuy-container')) {
+        const moved = Array.from(document.body.children).find((el) => el.classList.contains('quickbuy-container') && el._originalParent === block);
+        if (!moved) {
+          const qb = document.createElement('div');
+          const scheme = block.dataset.quickbuyScheme || '1';
+          qb.className = `quickbuy-container use-color-scheme use-color-scheme--${scheme}`;
+          qb.innerHTML = '<a href="#" class="close-detail" aria-label="Close" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></a><div class="inner"></div>';
+          block.appendChild(qb);
+        }
+      }
+
       // Align product block heights in this row
       const list = block.closest('.product-grid');
       if (!list) return;
