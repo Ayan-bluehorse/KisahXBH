@@ -369,7 +369,7 @@
             "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_4.06.44_PM.webp",
             "title": "Black",
             "swatch_color": "#1c1c1e",
-            "link": "shopify://collections/midnight-monochromes"
+            "link": "shopify://collections/black"
           }
         },
         "colour_PFjdGk": {
@@ -404,7 +404,7 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_4.06.46_PM.webp",
             "title": "Pink",
-            "swatch_color": "#D02BDA",
+            "swatch_color": "#d02bda",
             "link": "shopify://collections/blush-rose"
           }
         },
@@ -413,7 +413,7 @@
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_4.06.44_PM_2.webp",
             "title": "Green",
-            "swatch_color": "#347A06",
+            "swatch_color": "#347a06",
             "link": "shopify://collections/earth-green"
           }
         },
