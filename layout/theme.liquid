@@ -138,6 +138,10 @@
 
     function loadGtagScript() {
       if (window.__gtag_script_loaded) return;
+      if (document.querySelector('script[src*="googletagmanager.com/gtag/js?id=G-31X587J1SK"]')) {
+        window.__gtag_script_loaded = true;
+        return;
+      }
       window.__gtag_script_loaded = true;
       var s = document.createElement('script');
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-31X587J1SK';
