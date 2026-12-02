@@ -211,6 +211,13 @@
       overflow-x: clip;
       max-width: 100vw;
     }
+    .footer-seo-wrapper,
+    .section-footer,
+    .v5-ks-section,
+    .cp-review-slider {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 500px;
+    }
   </style>
   {{ 'main.css' | asset_url | stylesheet_tag: preload: true }}
   {{ 'wishlist-custom.css' | asset_url | stylesheet_tag }}
@@ -362,28 +369,31 @@
 
   {{ content_for_header }}
 
-  <!-- Third-party App Interaction Delay Optimizer -->
+  <!-- Third-party App Interaction Delay Optimizer (protects first-tap INP on low-end devices) -->
   <script>
     (function() {
       var loaded = false;
       function triggerAppDelay() {
         if (loaded) return;
         loaded = true;
-        // Yield execution to allow user's initial interaction (tap/scroll) to paint smoothly without input delay
         if (window.requestIdleCallback) {
           window.requestIdleCallback(function() {
             window.dispatchEvent(new Event('kisah:delayed-apps-trigger'));
-          }, { timeout: 1200 });
+          }, { timeout: 2500 });
         } else {
           setTimeout(function() {
             window.dispatchEvent(new Event('kisah:delayed-apps-trigger'));
-          }, 150);
+          }, 300);
         }
       }
-      ['touchstart', 'mouseover', 'scroll', 'keydown'].forEach(function(evt) {
-        window.addEventListener(evt, triggerAppDelay, { passive: true, once: true });
-      });
-      setTimeout(triggerAppDelay, 3500);
+      if (document.readyState === 'complete') {
+        setTimeout(triggerAppDelay, 2000);
+      } else {
+        window.addEventListener('load', function() {
+          setTimeout(triggerAppDelay, 2000);
+        }, { once: true });
+      }
+      setTimeout(triggerAppDelay, 4500);
     })();
   </script>
 
