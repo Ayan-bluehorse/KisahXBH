@@ -83,19 +83,30 @@
     track.dataset.kisahRecTrackBound = '1';
 
     function updateArrows() {
-      var canScroll = track.scrollWidth > track.clientWidth + 4;
+      var sw = track.scrollWidth;
+      var cw = track.clientWidth;
+      var sl = track.scrollLeft;
+      var canScroll = sw > cw + 4;
       if (!canScroll) {
         prevBtn.classList.add('is-hidden');
         nextBtn.classList.add('is-hidden');
         return;
       }
-      var sl = track.scrollLeft;
-      var maxScroll = track.scrollWidth - track.clientWidth - 4;
+      var maxScroll = sw - cw - 4;
       prevBtn.classList.toggle('is-hidden', sl <= 4);
       nextBtn.classList.toggle('is-hidden', sl >= maxScroll);
     }
 
-    viewport._kisahRecUpdate = updateArrows;
+    var arrowRafId = 0;
+    function scheduleUpdateArrows() {
+      if (arrowRafId) return;
+      arrowRafId = requestAnimationFrame(function () {
+        arrowRafId = 0;
+        updateArrows();
+      });
+    }
+
+    viewport._kisahRecUpdate = scheduleUpdateArrows;
 
     function animateScrollBy(delta) {
       if (track._kisahRecAnimId) {
@@ -164,18 +175,16 @@
       animateScrollBy(getCardStep(track));
     });
 
-    track.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows, { passive: true });
+    track.addEventListener('scroll', scheduleUpdateArrows, { passive: true });
+    window.addEventListener('resize', scheduleUpdateArrows, { passive: true });
 
     if (typeof ResizeObserver === 'function') {
-      var ro = new ResizeObserver(updateArrows);
+      var ro = new ResizeObserver(scheduleUpdateArrows);
       ro.observe(track);
     }
 
     if (typeof MutationObserver === 'function') {
-      var trackObserver = new MutationObserver(function () {
-        requestAnimationFrame(updateArrows);
-      });
+      var trackObserver = new MutationObserver(scheduleUpdateArrows);
       trackObserver.observe(track, {
         childList: true,
         attributes: true,
@@ -201,8 +210,13 @@
     var host = document.getElementById('content') || document.body;
     if (!host) return;
 
+    var scanRafId = 0;
     var docObserver = new MutationObserver(function () {
-      scan();
+      if (scanRafId) return;
+      scanRafId = requestAnimationFrame(function () {
+        scanRafId = 0;
+        scan();
+      });
     });
     docObserver.observe(host, { childList: true, subtree: true });
   }
