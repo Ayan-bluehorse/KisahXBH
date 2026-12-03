@@ -155,6 +155,7 @@
         },
         "estimated_delivery_date_cp_clickpost_edd_AJ3qJt": {
           "type": "shopify://apps/estimated-delivery-date-cp/blocks/clickpost-edd/052d4955-0ec2-4e86-8e1f-f971acb44560",
+          "disabled": true,
           "settings": {
             "heading": "Check Estimated Delivery",
             "color": "#263238",
