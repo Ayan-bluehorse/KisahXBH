@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category_feed": {
+      "type": "diwali-collection-feed",
+      "blocks": {
+        "tab_kurta": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Kurta & Short Kurta",
+            "collection": "kurta-short-kurta",
+            "custom_link": "/collections/kurta-short-kurta"
+          }
+        },
+        "tab_kurta_sets": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Kurta Sets",
+            "collection": "kurta-sets",
+            "custom_link": "/collections/kurta-sets"
+          }
+        },
+        "tab_nehru_jacket": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Nehru Jacket",
+            "collection": "nehru-jackets",
+            "custom_link": "/collections/nehru-jackets"
+          }
+        },
+        "tab_indowestern": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Indowestern",
+            "collection": "indowestern-check",
+            "custom_link": "/collections/indowestern-check"
+          }
+        },
+        "tab_bandhgala": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Bandhgala",
+            "collection": "jodhpuri-bandhgala",
+            "custom_link": "/collections/jodhpuri-bandhgala"
+          }
+        },
+        "tab_sherwanis": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Sherwanis",
+            "collection": "sherwani-achkans",
+            "custom_link": "/collections/sherwani-achkans"
+          }
+        }
+      },
+      "block_order": [
+        "tab_kurta",
+        "tab_kurta_sets",
+        "tab_nehru_jacket",
+        "tab_indowestern",
+        "tab_bandhgala",
+        "tab_sherwanis"
+      ],
+      "settings": {
+        "title": "Shop by Category",
+        "subtitle": "Sorted by most bought",
+        "collection": "kurta-short-kurta",
+        "products_per_page": 16,
+        "grid": 4,
+        "grid_mobile": "2",
+        "show_filter_tabs": true,
+        "show_all_styles_tab": false,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "pad_top": 16,
+        "pad_bottom": 32,
+        "bg_color": "#fdfcf9",
+        "text_color": "#141414"
+      }
+    },
+    "category_seo_faq": {
+      "type": "diwali-seo-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which Kisah category is best for weddings and festive occasions?",
+            "answer": "For daytime rituals like Haldi and Mehendi, breathable Kurtas and Kurta Sets work best. For Sangeet and Cocktail nights, try our Indowestern sets and Nehru Jackets, while Bandhgalas and Sherwanis are ideal for the main Wedding and Reception."
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What sizes are available across Kisah categories?",
+            "answer": "Most styles are available from XS-36 up to 5XL-52, including dedicated plus-size fits. Use the Filter drawer on any tab to filter by your exact size."
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is Cash on Delivery (COD) and easy exchange available?",
+            "answer": "Yes, COD is available across India, along with 7-day hassle-free exchanges if you need a different size or style."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "settings": {
+        "story_title": "Shop Men's Ethnic Wear by Category",
+        "story_content": "<p>Explore Kisah's complete collection of handcrafted Indian menswear across every silhouette—from everyday Kurtas, Short Kurtas, and Kurta Sets to tailored Nehru Jackets, Indowestern ensembles, Jodhpuri Bandhgalas, and regal Sherwanis.</p>",
+        "faq_title": "Frequently Asked Questions",
+        "show_usp_strip": true,
+        "bg_color": "#fdfcf9",
+        "text_color": "#141414"
+      }
+    }
+  },
+  "order": [
+    "category_feed",
+    "category_seo_faq"
+  ]
+}
