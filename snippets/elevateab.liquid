@@ -1,12 +1,16 @@
-<!-- Elevate - 2026-11-05T12:08:14.408Z -->
+<!-- Elevate - 2026-12-04T17:25:15.466Z -->
 {%- if content_for_header contains "elevateab.app" or metaobjects['app--4623321--install_status'].values.size > 0 -%}
   {%- unless request.design_mode -%}
+    {%- liquid
+      assign eab_app = shop.metafields['app--4623321--elevateab']
+      assign eab_select = eab_app.select
+      assign eab_tests = eab_app.tests
+      assign eab_redirect = eab_app.redirect
+    -%}
     <script>
-      (function () {
-        const environment = { rootUrl: '{{ routes.root_url }}', themeId: {{ theme.id }}, themeRole: '{{ theme.role }}', activeCurrency: '{{ localization.country.currency.iso_code | default: shop.currency }}', template: { suffix: '{{ template.suffix }}', type: '{{ template.name }}' }, isThemePreview: {% if content_for_header contains "previewBarInjector.init();" or content_for_header contains "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js" %}true{% else %}false{% endif %}, customerData: {% if customer %}{ loggedIn: true, id: {{ customer.id | json }}, ordersCount: {{ customer.orders_count | json }}, totalSpent: {{ customer.total_spent | json }}, tags: {{ customer.tags | json }} }{% else %}{ loggedIn: false }{% endif %} };
-        try { window.eab_data = { selectors: JSON.parse(`{{shop.metafields.elevateab.select}}`) || {}, allTests: JSON.parse(`{{shop.metafields.elevateab.tests}}`) || {}, currencyFormat: {% if settings.currency_code_enabled %}{{ shop.money_with_currency_format | json }}{% else %}{{ shop.money_format | json }}{% endif %}, environment: environment }; } catch(error) { console.log(error); window.eab_data = { selectors: {}, allTests: {}, currencyFormat: {% if settings.currency_code_enabled %}{{ shop.money_with_currency_format | json }}{% else %}{{ shop.money_format | json }}{% endif %}, environment: environment }; }
-      })();
+      const environment = { rootUrl: '{{ routes.root_url }}', themeId: {{ theme.id }}, themeRole: '{{ theme.role }}', activeCurrency: '{{ localization.country.currency.iso_code | default: shop.currency }}', template: { suffix: '{{ template.suffix }}', type: '{{ template.name }}' }, isThemePreview: {% if content_for_header contains "previewBarInjector.init();" or content_for_header contains "https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js" %}true{% else %}false{% endif %}, customerData: {% if customer %}{ loggedIn: true, id: {{ customer.id | json }}, ordersCount: {{ customer.orders_count | json }}, totalSpent: {{ customer.total_spent | json }}, tags: {{ customer.tags | json }} }{% else %}{ loggedIn: false }{% endif %} };
+      try { window.eab_data = { selectors: JSON.parse(`{{eab_select}}`) || {}, allTests: JSON.parse(`{{eab_tests}}`) || {}, currencyFormat: {% if settings.currency_code_enabled %}{{ shop.money_with_currency_format | json }}{% else %}{{ shop.money_format | json }}{% endif %}, environment: environment }; } catch(error) { console.log(error); window.eab_data = { selectors: {}, allTests: {}, currencyFormat: {% if settings.currency_code_enabled %}{{ shop.money_with_currency_format | json }}{% else %}{{ shop.money_format | json }}{% endif %}, environment: environment }; }
     </script>
-    {{ shop.metafields.elevateab.redirect.value }}
+    {{ eab_redirect.value }}
   {%- endunless -%}
 {%- endif -%}
