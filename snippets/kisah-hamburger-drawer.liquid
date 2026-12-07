@@ -791,7 +791,7 @@
             <button type="button" class="kisah-d-pincode-btn" id="kisahMenuPincodeBtn">Check</button>
           </div>
           <div class="kisah-d-pincode-result" id="kisahMenuPincodeResult" hidden></div>
-          <small class="kisah-d-pincode-note">For exact product dispatch dates, check directly on any product page via ClickPost EDD.</small>
+          <small class="kisah-d-pincode-note">For exact product dispatch dates, check directly on any product page.</small>
         </div>
       </div>
 
@@ -1113,9 +1113,7 @@
     pinResult.hidden = false;
     pinResult.className = 'kisah-d-pincode-result';
     pinResult.innerHTML = '<strong>✓ Serviceable to ' + escapeHtml(pin) + '</strong><br>' +
-      '• Express delivery: <strong>2–4 business days</strong><br>' +
-      '• Cash on Delivery (COD): <strong>Available</strong><br>' +
-      '• Free delivery on all orders';
+      '• Cash on Delivery (COD): <strong>Available</strong>';
   }
 
   if (pinBtn) pinBtn.addEventListener('click', checkPincode);
