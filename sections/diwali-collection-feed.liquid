@@ -83,6 +83,46 @@
     color: #5b5b5b;
   }
 
+  /* Occasion / Category Segmented Toggle Pill */
+  .kisah-mode-switch-{{ sid }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: #eae3d2;
+    border-radius: 14px;
+    padding: 5px;
+    margin: 12px 4px 14px;
+    max-width: 440px;
+    box-sizing: border-box;
+  }
+  .kisah-mode-pill-{{ sid }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    border-radius: 10px;
+    font-family: var(--base-font-family, sans-serif);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #201747 !important;
+    background: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .kisah-mode-pill-{{ sid }}.is-active {
+    background: #201747;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(32, 23, 71, 0.2);
+  }
+  @media (min-width: 768px) {
+    .kisah-mode-switch-{{ sid }} {
+      margin: 14px 4px 18px;
+    }
+  }
+
   /* Quick filter tabs - Clean Text Underline Style (Revamp) */
   .diwali-feed-tabs-{{ sid }} {
     display: flex;
@@ -174,6 +214,26 @@
       <h1 class="diwali-feed-title">{{ section.settings.title | default: 'All Diwali styles' }}</h1>
       <p class="diwali-feed-subtitle">{{ section.settings.subtitle | default: 'Sorted by most bought' }}</p>
     </div>
+
+    {%- if section.settings.show_mode_toggle -%}
+      {%- assign active_mode = section.settings.active_mode | default: 'occasion' -%}
+      <div class="kisah-mode-switch-{{ sid }}" role="navigation" aria-label="Browse by Occasion or Category">
+        <a
+          href="{{ section.settings.occasion_url | default: '/pages/wedding' }}"
+          class="kisah-mode-pill-{{ sid }}{% if active_mode == 'occasion' %} is-active{% endif %}"
+          {% if active_mode == 'occasion' %}aria-current="page"{% endif %}
+        >
+          {{ section.settings.occasion_label | default: 'OCCASION' }}
+        </a>
+        <a
+          href="{{ section.settings.category_url | default: '/pages/category' }}"
+          class="kisah-mode-pill-{{ sid }}{% if active_mode == 'category' %} is-active{% endif %}"
+          {% if active_mode == 'category' %}aria-current="page"{% endif %}
+        >
+          {{ section.settings.category_label | default: 'CATEGORY' }}
+        </a>
+      </div>
+    {%- endif -%}
 
     <!-- Quick Filter Tabs -->
     {%- if section.settings.show_filter_tabs -%}
@@ -747,6 +807,10 @@
                section.querySelector('.diwali-feed-tab-{{ sid }}[data-collection-tab="' + cleanSlug + '"]');
       }
 
+      function getTabs() {
+        return section.querySelectorAll('.diwali-feed-tab-{{ sid }}');
+      }
+
       // 7. Tabs switching - updates currentCollectionUrl, browser URL (?tab=...), and reloads products + filter drawer
       function switchTab(tab, shouldScroll, updateUrl) {
         var key = tab.getAttribute('data-collection-tab') || 'all';
@@ -757,7 +821,7 @@
           updateTabUrl(slug);
         }
 
-        tabs.forEach(function (t) {
+        getTabs().forEach(function (t) {
           t.classList.remove('is-active');
           t.setAttribute('aria-selected', 'false');
         });
@@ -806,12 +870,194 @@
         loadFilterDrawer(currentCollectionUrl, false);
       }
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function (e) {
+      var tabsRail = section.querySelector('.diwali-feed-tabs-{{ sid }}');
+      if (tabsRail) {
+        tabsRail.addEventListener('click', function (e) {
+          var tab = e.target.closest('.diwali-feed-tab-{{ sid }}');
+          if (!tab) return;
           e.preventDefault();
           switchTab(tab, true, true);
         });
-      });
+      }
+
+      // 8. Smooth no-reload Occasion / Category mode toggle
+      var modePills = section.querySelectorAll('.kisah-mode-pill-{{ sid }}');
+      var cachedModePages = {};
+      var isModeSwitching = false;
+
+      function normalizePath(href) {
+        try {
+          return new URL(href, window.location.origin).pathname.replace(/\/+$/, '') || '/';
+        } catch (err) {
+          return href;
+        }
+      }
+
+      function normalizeTabsHtml(tablistEl) {
+        if (!tablistEl) return '';
+        var links = tablistEl.querySelectorAll('a[role="tab"], a');
+        var html = '';
+        links.forEach(function (a, idx) {
+          var clone = a.cloneNode(true);
+          clone.className = 'diwali-feed-tab-{{ sid }}' + (idx === 0 ? ' is-active' : '');
+          clone.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+          html += clone.outerHTML;
+        });
+        return html;
+      }
+
+      function setActiveModePill(targetPath) {
+        var cleanTarget = normalizePath(targetPath);
+        modePills.forEach(function (p) {
+          var pillPath = normalizePath(p.getAttribute('href') || '');
+          var isMatch = pillPath === cleanTarget;
+          p.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            p.setAttribute('aria-current', 'page');
+          } else {
+            p.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function applyModeData(data, desiredTabSlug) {
+        var titleEl = section.querySelector('.diwali-feed-title');
+        var subtitleEl = section.querySelector('.diwali-feed-subtitle');
+        if (titleEl && data.title) titleEl.textContent = data.title;
+        if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
+        if (data.docTitle) document.title = data.docTitle;
+
+        if (tabsRail && data.tabsHtml) {
+          tabsRail.innerHTML = data.tabsHtml;
+          tabsRail.scrollLeft = 0;
+        }
+
+        if (styleCountEl && data.styleCount) {
+          styleCountEl.textContent = data.styleCount;
+        }
+
+        if (data.listingHtml) {
+          container.innerHTML = data.listingHtml;
+          if (window.__kisahInfiniteScrollManager && typeof window.__kisahInfiniteScrollManager.boot === 'function') {
+            window.__kisahInfiniteScrollManager.boot();
+          }
+          document.dispatchEvent(new CustomEvent('collection:reloaded'));
+        }
+
+        activeFilterParams = new URLSearchParams();
+        activeFilterParams.set('filter.v.availability', '1');
+        if (activeSortBy) {
+          activeFilterParams.set('sort_by', activeSortBy);
+        }
+        if (filterBtn) {
+          filterBtn.setAttribute('data-any', '0');
+          var pip = filterBtn.querySelector('.kisah-ctrl__pip');
+          if (pip) pip.remove();
+        }
+        if (appliedContainer) {
+          appliedContainer.innerHTML = '';
+          appliedContainer.style.display = 'none';
+        }
+
+        var firstTab = getTabs()[0];
+        var desiredTab = desiredTabSlug ? findTabBySlug(desiredTabSlug) : null;
+        if (desiredTab && desiredTab !== firstTab) {
+          switchTab(desiredTab, false, false);
+        } else {
+          currentCollectionUrl = (firstTab && firstTab.getAttribute('href')) || data.firstCollectionUrl || currentCollectionUrl;
+          loadFilterDrawer(currentCollectionUrl, false);
+        }
+      }
+
+      function switchMode(targetHref, pushHistory, desiredTabSlug) {
+        var cleanPath = normalizePath(targetHref);
+        if (isModeSwitching) return;
+
+        setActiveModePill(cleanPath);
+
+        if (pushHistory !== false && window.history && window.history.pushState) {
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.pathname = cleanPath;
+            nextUrl.searchParams.delete('tab');
+            nextUrl.hash = '';
+            window.history.pushState({ modePath: cleanPath }, '', nextUrl.toString());
+          } catch (err) {}
+        }
+
+        if (cachedModePages[cleanPath]) {
+          applyModeData(cachedModePages[cleanPath], desiredTabSlug);
+          return;
+        }
+
+        isModeSwitching = true;
+        container.classList.add('is-loading');
+
+        fetch(cleanPath)
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var newContainer = doc.querySelector('[data-feed-container]');
+            if (!newContainer) throw new Error('Missing feed container');
+
+            var newTitleEl = doc.querySelector('.diwali-feed-title');
+            var newSubtitleEl = doc.querySelector('.diwali-feed-subtitle');
+            var newCountEl = doc.querySelector('[data-diwali-style-count]');
+            var newTablist = doc.querySelector('[role="tablist"]');
+            var firstTabLink = newTablist ? newTablist.querySelector('a[role="tab"], a') : null;
+
+            var pageData = {
+              docTitle: doc.title || document.title,
+              title: newTitleEl ? newTitleEl.textContent.trim() : '',
+              subtitle: newSubtitleEl ? newSubtitleEl.textContent.trim() : '',
+              styleCount: newCountEl ? newCountEl.textContent.trim() : '',
+              tabsHtml: normalizeTabsHtml(newTablist),
+              listingHtml: newContainer.innerHTML,
+              firstCollectionUrl: firstTabLink ? firstTabLink.getAttribute('href') : currentCollectionUrl
+            };
+
+            cachedModePages[cleanPath] = pageData;
+            applyModeData(pageData, desiredTabSlug);
+          })
+          .catch(function () {
+            window.location.href = targetHref;
+          })
+          .finally(function () {
+            container.classList.remove('is-loading');
+            isModeSwitching = false;
+          });
+      }
+
+      if (modePills.length > 0) {
+        var initialCleanPath = normalizePath(window.location.pathname);
+        var initialTitleEl = section.querySelector('.diwali-feed-title');
+        var initialSubtitleEl = section.querySelector('.diwali-feed-subtitle');
+        cachedModePages[initialCleanPath] = {
+          docTitle: document.title,
+          title: initialTitleEl ? initialTitleEl.textContent.trim() : '',
+          subtitle: initialSubtitleEl ? initialSubtitleEl.textContent.trim() : '',
+          styleCount: styleCountEl ? styleCountEl.textContent.trim() : '',
+          tabsHtml: normalizeTabsHtml(tabsRail),
+          listingHtml: container.innerHTML,
+          firstCollectionUrl: currentCollectionUrl
+        };
+
+        modePills.forEach(function (pill) {
+          pill.addEventListener('click', function (e) {
+            if (pill.classList.contains('is-active')) {
+              e.preventDefault();
+              return;
+            }
+            var targetHref = pill.getAttribute('href');
+            if (!targetHref) return;
+            e.preventDefault();
+            switchMode(targetHref, true, null);
+          });
+        });
+      }
 
       // Direct anchor clicks (e.g. occasion cards)
       document.addEventListener('click', function (e) {
@@ -825,11 +1071,22 @@
         }
       });
 
-      // Browser Back/Forward support for ?tab=
+      // Browser Back/Forward support for mode path + ?tab=
       window.addEventListener('popstate', function () {
         var params = new URLSearchParams(window.location.search);
         var tabParam = params.get('tab');
-        var targetTab = tabParam ? findTabBySlug(tabParam) : tabs[0];
+        var currentPath = normalizePath(window.location.pathname);
+
+        if (modePills.length > 0) {
+          var activePill = section.querySelector('.kisah-mode-pill-{{ sid }}.is-active');
+          var activePillPath = activePill ? normalizePath(activePill.getAttribute('href') || '') : currentPath;
+          if (currentPath !== activePillPath) {
+            switchMode(currentPath, false, tabParam);
+            return;
+          }
+        }
+
+        var targetTab = tabParam ? findTabBySlug(tabParam) : getTabs()[0];
         if (targetTab && !targetTab.classList.contains('is-active')) {
           switchTab(targetTab, false, false);
         }
@@ -915,6 +1172,46 @@
         }
       ],
       "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mode_toggle",
+      "label": "Show Occasion / Category toggle pill",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "active_mode",
+      "label": "Active toggle pill",
+      "options": [
+        { "value": "occasion", "label": "Occasion" },
+        { "value": "category", "label": "Category" }
+      ],
+      "default": "occasion"
+    },
+    {
+      "type": "text",
+      "id": "occasion_label",
+      "label": "Occasion pill label",
+      "default": "OCCASION"
+    },
+    {
+      "type": "text",
+      "id": "occasion_url",
+      "label": "Occasion pill URL",
+      "default": "/pages/wedding"
+    },
+    {
+      "type": "text",
+      "id": "category_label",
+      "label": "Category pill label",
+      "default": "CATEGORY"
+    },
+    {
+      "type": "text",
+      "id": "category_url",
+      "label": "Category pill URL",
+      "default": "/pages/category"
     },
     {
       "type": "checkbox",
