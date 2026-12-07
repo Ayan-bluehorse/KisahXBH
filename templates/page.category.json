@@ -12,12 +12,12 @@
     "category_feed": {
       "type": "diwali-collection-feed",
       "blocks": {
-        "tab_kurta": {
+        "tab_sherwanis": {
           "type": "filter_tab",
           "settings": {
-            "title": "Kurta & Short Kurta",
-            "collection": "kurta-short-kurta",
-            "custom_link": "/collections/kurta-short-kurta"
+            "title": "Sherwanis",
+            "collection": "sherwani-achkans",
+            "custom_link": "/collections/sherwani-achkans"
           }
         },
         "tab_kurta_sets": {
@@ -28,18 +28,10 @@
             "custom_link": "/collections/kurta-sets"
           }
         },
-        "tab_nehru_jacket": {
-          "type": "filter_tab",
-          "settings": {
-            "title": "Nehru Jacket",
-            "collection": "nehru-jackets",
-            "custom_link": "/collections/nehru-jackets"
-          }
-        },
         "tab_indowestern": {
           "type": "filter_tab",
           "settings": {
-            "title": "Indowestern",
+            "title": "Indo-Western",
             "collection": "indowestern-check",
             "custom_link": "/collections/indowestern-check"
           }
@@ -47,32 +39,40 @@
         "tab_bandhgala": {
           "type": "filter_tab",
           "settings": {
-            "title": "Bandhgala",
+            "title": "Bandhgalas",
             "collection": "jodhpuri-bandhgala",
             "custom_link": "/collections/jodhpuri-bandhgala"
           }
         },
-        "tab_sherwanis": {
+        "tab_nehru_jacket": {
           "type": "filter_tab",
           "settings": {
-            "title": "Sherwanis",
-            "collection": "sherwani-achkans",
-            "custom_link": "/collections/sherwani-achkans"
+            "title": "Jackets",
+            "collection": "nehru-jackets",
+            "custom_link": "/collections/nehru-jackets"
+          }
+        },
+        "tab_kurta": {
+          "type": "filter_tab",
+          "settings": {
+            "title": "Kurtas",
+            "collection": "kurta-short-kurta",
+            "custom_link": "/collections/kurta-short-kurta"
           }
         }
       },
       "block_order": [
-        "tab_kurta",
+        "tab_sherwanis",
         "tab_kurta_sets",
-        "tab_nehru_jacket",
         "tab_indowestern",
         "tab_bandhgala",
-        "tab_sherwanis"
+        "tab_nehru_jacket",
+        "tab_kurta"
       ],
       "settings": {
         "title": "Shop by Category",
         "subtitle": "Sorted by most bought",
-        "collection": "kurta-short-kurta",
+        "collection": "sherwani-achkans",
         "products_per_page": 16,
         "grid": 4,
         "grid_mobile": "2",
