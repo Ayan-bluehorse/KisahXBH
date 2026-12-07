@@ -643,6 +643,25 @@
         }
       }
 
+      function refreshWishlistButtons() {
+        try {
+          var buttons = container.querySelectorAll('.wishlist-hero-custom-button');
+          var hasEmpty = false;
+          buttons.forEach(function (el) {
+            if (!el.firstElementChild) {
+              hasEmpty = true;
+              document.dispatchEvent(new CustomEvent('wishlist-hero-add-to-custom-element', { detail: el }));
+            }
+          });
+          if (hasEmpty && !window.WishListHero_SDK) {
+            window.addEventListener('kisah:delayed-apps-loaded', function onAppsLoaded() {
+              window.removeEventListener('kisah:delayed-apps-loaded', onAppsLoaded);
+              setTimeout(refreshWishlistButtons, 350);
+            });
+          }
+        } catch (e) {}
+      }
+
       // 3. Fetch products with active filters and render
       function fetchAndRenderFiltered(collUrl, params) {
         if (isBusy) return;
@@ -678,6 +697,7 @@
                 window.__kisahInfiniteScrollManager.boot();
               }
               document.dispatchEvent(new CustomEvent('collection:reloaded'));
+              refreshWishlistButtons();
             }
 
             // Update style count
@@ -944,6 +964,7 @@
             window.__kisahInfiniteScrollManager.boot();
           }
           document.dispatchEvent(new CustomEvent('collection:reloaded'));
+          refreshWishlistButtons();
         }
 
         activeFilterParams = new URLSearchParams();
