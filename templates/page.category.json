@@ -32,7 +32,7 @@
           "type": "filter_tab",
           "settings": {
             "title": "Indo-Western",
-            "collection": "indowestern-check",
+            "collection": "indowestern",
             "custom_link": "/collections/indowestern-check"
           }
         },
