@@ -16,7 +16,7 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.22_PM.jpg",
-            "title": "Kurta and Short Kurta",
+            "title": "Kurtas",
             "link": "shopify://collections/kurta-short-kurta"
           }
         },
@@ -26,6 +26,14 @@
             "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.21_PM_2.webp",
             "title": "Kurta Sets",
             "link": "shopify://collections/kurta-sets"
+          }
+        },
+        "item_bzr7HH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-10-24_at_12.49.57_AM.webp",
+            "title": "Sherwanis",
+            "link": "shopify://collections/sherwani-achkans"
           }
         },
         "item_7RAKJ9": {
@@ -51,23 +59,15 @@
             "title": "Bandhgala",
             "link": "https://kisah.in/collections/jodhpuri-bandhgala"
           }
-        },
-        "item_bzr7HH": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-10-24_at_12.49.57_AM.webp",
-            "title": "Sherwanis",
-            "link": "shopify://collections/sherwani-achkans"
-          }
         }
       },
       "block_order": [
         "item_8FTjAg",
         "item_jfbAQb",
+        "item_bzr7HH",
         "item_7RAKJ9",
         "item_F7anVb",
-        "item_rfmHVa",
-        "item_bzr7HH"
+        "item_rfmHVa"
       ],
       "name": "Shop by Category",
       "settings": {
