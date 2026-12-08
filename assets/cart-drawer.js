@@ -29,6 +29,17 @@ class CartDrawer extends SideDrawer {
       theme.manuallyLoadImages(this);
       this.querySelectorAll('cc-cart-cross-sell').forEach((el) => el.init());
     });
+        // Cart item title: view more
+    this.expandedTitles = new Set();
+    this.updateTitles = this.updateTitles.bind(this);
+    this.handleTitleMoreClick = this.handleTitleMoreClick.bind(this);
+    this.addEventListener('click', this.handleTitleMoreClick, true);
+    this.addEventListener('on:cart-drawer:before-open', this.updateTitles);
+    this.addEventListener('on:cart:after-merge', this.updateTitles);
+    this.titleResizeObserver = new ResizeObserver(this.updateTitles);
+    this.titleResizeObserver.observe(this);
+    this.titleResizeObserver.observe(this);
+    document.fonts?.ready.then(this.updateTitles);
   }
 
   disconnectedCallback() {
@@ -40,8 +51,83 @@ class CartDrawer extends SideDrawer {
     document.removeEventListener('click', this.handleSizeGuideClick, true);
     document.removeEventListener('dispatch:cart-drawer:open', this.openDrawerViaEventHandler);
     document.removeEventListener('dispatch:cart-drawer:close', this.closeDrawerViaEventHandler);
+    this.removeEventListener('click', this.handleTitleMoreClick, true);
+    this.removeEventListener('on:cart-drawer:before-open', this.updateTitles);
+    this.removeEventListener('on:cart:after-merge', this.updateTitles);
+    this.titleResizeObserver?.disconnect();
+  }
+  getTitleKey(title) {
+    return title.closest('.cart-item')?.querySelector('.cart-item__quantity-input')?.dataset.key;
   }
 
+  /**
+   * Show "View more" only on titles longer than two lines
+   */
+  updateTitles() {
+    this.querySelectorAll('.cart-item__title').forEach((title) => {
+      if (!title.querySelector('.cart-item__title-more')) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'cart-item__title-more';
+        button.setAttribute('aria-label', 'View more of the product title');
+        title.prepend(button);
+      }
+
+      const isExpanded = this.expandedTitles.has(this.getTitleKey(title));
+      title.classList.remove('is-truncated');
+      title.classList.toggle('is-expanded', isExpanded);
+
+      // Half a line of tolerance, so font overhang is not counted as a third line
+      const isTruncated = !isExpanded && title.scrollHeight > title.clientHeight + 8;
+      title.classList.toggle('is-truncated', isTruncated);
+      if (isTruncated) this.positionTitleMore(title);
+    });
+  }
+  /**
+   * Place "View more" directly after the last visible word on line two
+   */
+  positionTitleMore(title) {
+    const button = title.querySelector('.cart-item__title-more');
+    button.style.transform = 'none';
+    const buttonRect = button.getBoundingClientRect();
+
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    range.setStartAfter(button);
+
+    const lineEnds = Array.from(range.getClientRects())
+      .filter((rect) => {
+        const middle = rect.top + rect.height / 2;
+        return rect.width > 0 && middle > buttonRect.top && middle < buttonRect.bottom;
+      })
+      .map((rect) => rect.right);
+
+    const gap = buttonRect.left - Math.max(title.getBoundingClientRect().left, ...lineEnds);
+    if (gap > 0) button.style.transform = `translateX(-${gap}px)`;
+  }
+  handleTitleMoreClick(evt) {
+    const button = evt.target.closest('.cart-item__title-more');
+    if (!button) return;
+
+    // The title may be a product link, so don't navigate
+    evt.preventDefault();
+    evt.stopPropagation();
+
+    const title = button.closest('.cart-item__title');
+    const key = this.getTitleKey(title);
+    if (key) this.expandedTitles.add(key);
+
+    const startHeight = getComputedStyle(title).height;
+    title.classList.remove('is-truncated');
+    title.classList.add('is-expanded');
+    const endHeight = getComputedStyle(title).height;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    title.animate(
+      [{ height: startHeight }, { height: endHeight }],
+      { duration: 350, easing: 'ease-in-out' }
+    );
+  }
   handleSizeGuideClick(evt) {
     const trigger = evt.target.closest('[data-size-guide-target]');
     const closeButton = evt.target.closest('.cart-item-size-guide .js-close-drawer');
@@ -77,7 +163,7 @@ class CartDrawer extends SideDrawer {
     if (closeButton || overlay) {
       evt.preventDefault();
       evt.stopPropagation();
-      const guide = closeButton?.closest('.cart-item-size-guide') || this.querySelector(`#${CSS.escape(overlay.dataset.sizeGuideOverlay)}`);
+      const guide = closeButton?.closest('.cart-item-size-guide') || document.getElementById(overlay.dataset.sizeGuideOverlay);
       if (guide) {
         guide.classList.remove('open');
         guide.setAttribute('aria-hidden', 'true');
