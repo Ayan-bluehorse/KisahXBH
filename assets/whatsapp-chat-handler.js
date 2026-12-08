@@ -66,19 +66,16 @@
 
       msg = 'Hello ! I was browsing through your website and wanted to know more about this product:\n' +
             title + (selectedSize ? ' (Size: ' + selectedSize + ')' : '') + '\n' +
-            currentUrl + '\n' +
-            'Inquiry id : ' + inquiryId;
+            currentUrl;
     } else if (isCollectionPage) {
       var colTitleEl = document.querySelector('.collection-title, h1.collection-title, h1');
       var colTitle = colTitleEl ? colTitleEl.textContent.trim() : '';
 
       msg = 'Hello ! I was browsing through your website and wanted to know more about ' + (colTitle ? colTitle : 'your products') + ':\n' +
-            currentUrl + '\n' +
-            'Inquiry id : ' + inquiryId;
+            currentUrl;
     } else {
       msg = 'Hello ! I was browsing through your website and wanted to know more about your products\n' +
-            currentUrl + '\n' +
-            'Inquiry id : ' + inquiryId;
+            currentUrl;
     }
 
     return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);

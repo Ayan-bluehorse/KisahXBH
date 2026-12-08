@@ -1053,15 +1053,12 @@ document.addEventListener("DOMContentLoaded", function () {
 Hello ! I was browsing through your website and wanted to know more about this product:
 {{ product.title }}
 {{ canonical_url }}
-Inquiry id : #{{ product.id | slice: -6, 6 }}
 {%- elsif request.page_type == 'collection' -%}
 Hello ! I was browsing through your website and wanted to know more about {{ collection.title }}:
 {{ canonical_url }}
-Inquiry id : #{{ collection.id | slice: -6, 6 }}
 {%- else -%}
 Hello ! I was browsing through your website and wanted to know more about your products
 {{ canonical_url }}
-Inquiry id : #kisah
 {%- endif -%}
 {%- endcapture -%}
 <div id="sy-whatshelp">
