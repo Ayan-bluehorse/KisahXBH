@@ -36,14 +36,6 @@
             "link": "shopify://collections/sherwani-achkans"
           }
         },
-        "item_7RAKJ9": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.22_PM_1.jpg",
-            "title": "Nehru Jacket",
-            "link": "shopify://collections/nehru-jackets"
-          }
-        },
         "item_F7anVb": {
           "type": "item",
           "settings": {
@@ -59,15 +51,23 @@
             "title": "Bandhgala",
             "link": "https://kisah.in/collections/jodhpuri-bandhgala"
           }
+        },
+        "item_7RAKJ9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.22_PM_1.jpg",
+            "title": "Nehru Jacket",
+            "link": "shopify://collections/nehru-jackets"
+          }
         }
       },
       "block_order": [
         "item_8FTjAg",
         "item_jfbAQb",
         "item_bzr7HH",
-        "item_7RAKJ9",
         "item_F7anVb",
-        "item_rfmHVa"
+        "item_rfmHVa",
+        "item_7RAKJ9"
       ],
       "name": "Shop by Category",
       "settings": {
