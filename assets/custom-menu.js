@@ -669,7 +669,7 @@
 
 
 
-           <a href="/collections/best-sellers" class="menu-single-item">
+           <a href="/collections/bestsellers" class="menu-single-item">
             <div>
               <img src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Trending_now.png?v=1772169881" />
             </div>
