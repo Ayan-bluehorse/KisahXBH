@@ -586,10 +586,11 @@
     <!-- Shop by category Heading -->
     <div class="kisah-d-dh">Shop by category</div>
     <div id="kisahMenuCats">
-      <!-- 1. Kurta Sets (Hero Tile) -->
-      <a class="kisah-d-tile hero" href="/collections/kurta-sets" data-slot="1" data-list="shop_by_category" data-label="Kurta Sets">
-        <img alt="Kurta Sets" src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Kurta_Set_beba450f-de96-4d49-b86f-72a76542b43c.png?v=1772186847" width="46" height="46" loading="lazy">
-        <span>Kurta Sets</span>
+      <!-- 1. Sherwani (Hero Tile) -->
+      {%- assign sherwani_thumb = collections['sherwani-achkans'].featured_image | image_url: width: 120 -%}
+      <a class="kisah-d-tile hero" href="/collections/sherwani-achkans" data-slot="1" data-list="shop_by_category" data-label="Sherwani">
+        <img alt="Sherwani" src="{{ sherwani_thumb | default: 'https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Only_Sherwani.jpg?v=1720008600' }}" width="46" height="46" loading="lazy">
+        <span>Sherwani</span>
         <span class="kisah-hero-arrow" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -598,10 +599,10 @@
         </span>
       </a>
 
-      <!-- 2. Kurtas & Short Kurtas -->
-      <a class="kisah-d-tile" href="/collections/kurta-short-kurta" data-slot="2" data-list="shop_by_category" data-label="Kurtas & Short Kurtas">
-        <img alt="Kurtas & Short Kurtas" src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Kurta_87d44b1a-b676-4f63-b4df-3f315b0cab3e.png?v=1772186846" width="46" height="46" loading="lazy">
-        <span>Kurtas &amp; Short Kurtas</span>
+      <!-- 2. Indo-Western -->
+      <a class="kisah-d-tile" href="/collections/indowestern-sets" data-slot="2" data-list="shop_by_category" data-label="Indo-Western">
+        <img alt="Indo-Western" src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Indowestern_7f38c040-6874-4970-8b35-0acbf3e45227.png?v=1772186846" width="46" height="46" loading="lazy">
+        <span>Indo-Western</span>
         <span class="kisah-hero-arrow" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -610,10 +611,11 @@
         </span>
       </a>
 
-      <!-- 3. Nehru Jackets -->
-      <a class="kisah-d-tile" href="/collections/nehru-jackets" data-slot="3" data-list="shop_by_category" data-label="Nehru Jackets">
-        <img alt="Nehru Jackets" src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Nehru_Jacket_ed302a75-b311-409a-af38-fac220c5debd.png?v=1772186848" width="46" height="46" loading="lazy">
-        <span>Nehru Jackets</span>
+      <!-- 3. Kurtas -->
+      {%- assign kurtas_thumb = collections['kurta'].featured_image | image_url: width: 120 -%}
+      <a class="kisah-d-tile" href="/collections/kurta" data-slot="3" data-list="shop_by_category" data-label="Kurtas">
+        <img alt="Kurtas" src="{{ kurtas_thumb | default: 'https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Kurta_87d44b1a-b676-4f63-b4df-3f315b0cab3e.png?v=1772186846' }}" width="46" height="46" loading="lazy">
+        <span>Kurtas</span>
         <span class="kisah-hero-arrow" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -622,10 +624,11 @@
         </span>
       </a>
 
-      <!-- 4. Kurta Jacket Sets -->
-      <a class="kisah-d-tile" href="/collections/kurtajacketset" data-slot="4" data-list="shop_by_category" data-label="Kurta Jacket Sets">
-        <img alt="Kurta Jacket Sets" src="https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Kurta_Jacket_Set.png?v=1772186847" width="46" height="46" loading="lazy">
-        <span>Kurta Jacket Sets</span>
+      <!-- 4. Bandhgalas -->
+      {%- assign bandhgala_thumb = collections['jodhpuri-bandhgala'].featured_image | image_url: width: 120 -%}
+      <a class="kisah-d-tile" href="/collections/jodhpuri-bandhgala" data-slot="4" data-list="shop_by_category" data-label="Bandhgalas">
+        <img alt="Bandhgalas" src="{{ bandhgala_thumb | default: 'https://cdn.shopify.com/s/files/1/0496/1003/1256/files/Only_Bandhgala.jpg?v=1720008671' }}" width="46" height="46" loading="lazy">
+        <span>Bandhgalas</span>
         <span class="kisah-hero-arrow" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -637,7 +640,7 @@
 
     <!-- Festive Pills: Wedding & Diwali Parties -->
     <div class="kisah-d-pills">
-      <a class="kisah-d-pill" href="/collections/wedding" data-slot="1" data-list="festive_pills" data-label="Wedding">
+      <a class="kisah-d-pill" href="/pages/wedding" data-slot="1" data-list="festive_pills" data-label="Wedding">
         <span aria-hidden="true">❖</span>Wedding
       </a>
       <a class="kisah-d-pill" href="/collections/cocktail" data-slot="2" data-list="festive_pills" data-label="Diwali Party">
