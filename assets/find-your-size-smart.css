@@ -764,3 +764,7 @@
   background: #92400E !important;
 }
 
+
+.product-block product-form.product-info.quickbuy-content a.trigger-pop-up.option-selector:has(.size-chart-trigger__text) {
+    display: none;
+}
