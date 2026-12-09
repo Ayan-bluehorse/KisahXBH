@@ -1153,8 +1153,8 @@
 <div class="size-cart-drawer-overlay" data-size-guide-overlay="{{ cart_size_guide_id }}"></div>
 
 <script>
-      console.log('normal')
   window.kisahWhenJQueryReady(function ($) {
+      console.log('kisahWhenJQueryReady',window.kisahCartSizeGuideEventsBound)
     if (window.kisahCartSizeGuideEventsBound) return;
     window.kisahCartSizeGuideEventsBound = true;
 
