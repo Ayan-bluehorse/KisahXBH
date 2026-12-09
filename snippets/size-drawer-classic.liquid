@@ -631,8 +631,9 @@
   document.addEventListener('click', function(e) {
     var tabBtn = e.target.closest('.tab-a');
     if (!tabBtn) return;
-    e.preventDefault();
     var drawer = tabBtn.closest('.size-chart-drawer') || document;
+    if (drawer.classList && drawer.classList.contains('cart-item-size-guide')) return;
+    e.preventDefault();
     var targetId = tabBtn.getAttribute('data-id');
     if (!targetId) return;
 

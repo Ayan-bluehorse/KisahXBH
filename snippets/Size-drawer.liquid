@@ -873,7 +873,7 @@
       if (!tabBtn) return;
       var drawer = tabBtn.closest('.size-chart-drawer');
       console.log('drawer',drawer)
-      if (!drawer) return;
+      if (!drawer || drawer.classList.contains('cart-item-size-guide')) return;
       e.preventDefault();
       var targetId = tabBtn.getAttribute('data-id');
       console.log('targetId',targetId)
@@ -902,15 +902,15 @@
     });
 
     // in/cm toggle: cells carry inches in data-in + GA4 tracking
-    function kisahApplyUnit(unit) {
-      document.querySelectorAll('.sc-unit').forEach(function(el) {
+    function kisahApplyUnit(unit, drawer) {
+      drawer.querySelectorAll('.sc-unit').forEach(function(el) {
         if (el.getAttribute('data-sc-unit') === unit) {
           el.classList.add('is-active');
         } else {
           el.classList.remove('is-active');
         }
       });
-      document.querySelectorAll('.sc-table td[data-in]').forEach(function(td) {
+      drawer.querySelectorAll('.sc-table td[data-in]').forEach(function(td) {
         var inches = parseFloat(td.getAttribute('data-in'));
         if (isNaN(inches)) return;
         td.textContent = (unit === 'cm') ? (Math.round(inches * 2.54 * 10) / 10) : inches;
@@ -920,8 +920,10 @@
     document.addEventListener('click', function(e) {
       var unitBtn = e.target.closest('.sc-unit');
       if (unitBtn && unitBtn.closest('.size-chart-drawer')) {
+        var drawer = unitBtn.closest('.size-chart-drawer');
+        if (drawer.classList.contains('cart-item-size-guide')) return;
         var unit = unitBtn.getAttribute('data-sc-unit') || 'cm';
-        kisahApplyUnit(unit);
+        kisahApplyUnit(unit, drawer);
         sendSizeChartEvent('size_chart_unit_toggle', {
           unit: unit
         });
@@ -964,12 +966,14 @@
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function() {
-        var activeUnit = document.querySelector('.sc-unit.is-active');
-        kisahApplyUnit(activeUnit ? activeUnit.getAttribute('data-sc-unit') : 'in');
+        var drawer = document.querySelector('.size-chart-drawer:not(.cart-item-size-guide)');
+        var activeUnit = drawer && drawer.querySelector('.sc-unit.is-active');
+        if (drawer) kisahApplyUnit(activeUnit ? activeUnit.getAttribute('data-sc-unit') : 'in', drawer);
       });
     } else {
-      var activeUnit = document.querySelector('.sc-unit.is-active');
-      kisahApplyUnit(activeUnit ? activeUnit.getAttribute('data-sc-unit') : 'in');
+      var drawer = document.querySelector('.size-chart-drawer:not(.cart-item-size-guide)');
+      var activeUnit = drawer && drawer.querySelector('.sc-unit.is-active');
+      if (drawer) kisahApplyUnit(activeUnit ? activeUnit.getAttribute('data-sc-unit') : 'in', drawer);
     }
   })();
 </script>
