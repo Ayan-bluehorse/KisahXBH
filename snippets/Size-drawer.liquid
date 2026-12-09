@@ -869,11 +869,14 @@
     // Vanilla JS tab delegation for Size Guide vs How to Measure + GA4 tracking
     document.addEventListener('click', function(e) {
       var tabBtn = e.target.closest('.tab-a');
+      console.log('tabBtn',tabBtn)
       if (!tabBtn) return;
       var drawer = tabBtn.closest('.size-chart-drawer');
+      console.log('drawer',drawer)
       if (!drawer) return;
       e.preventDefault();
       var targetId = tabBtn.getAttribute('data-id');
+      console.log('targetId',targetId)
       if (!targetId) return;
 
       drawer.querySelectorAll('.tab').forEach(function(t) {
