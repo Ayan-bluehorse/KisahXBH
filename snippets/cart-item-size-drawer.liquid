@@ -1153,8 +1153,9 @@
 <div class="size-cart-drawer-overlay" data-size-guide-overlay="{{ cart_size_guide_id }}"></div>
 
 <script>
-  window.kisahWhenJQueryReady(function ($) {
-      console.log('kisahWhenJQueryReady',window.kisahCartSizeGuideEventsBound)
+  
+  (function() {
+    console.log('kisahWhenJQueryReady',window.kisahCartSizeGuideEventsBound)
     if (window.kisahCartSizeGuideEventsBound) return;
     window.kisahCartSizeGuideEventsBound = true;
 
@@ -1207,5 +1208,5 @@
         unit: unit
       });
     });
-  });
+  })();
 </script>
