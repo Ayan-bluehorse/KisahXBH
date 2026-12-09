@@ -791,6 +791,7 @@
 
 <script>
   (function() {
+      console.log('tabloading check')
     var sizeChartOpenTimestamp = null;
     var productMeta = {
       product_id: {{ product.id | json }},
@@ -859,14 +860,13 @@
         onSizeChartOpen(src);
       } else if (e.target.closest('.size_drawer__close-btn, .close-button, .js-close-drawer')) {
         var openDrawer = document.querySelector('.size-chart-drawer.open');
-        if (openDrawer) onSizeChartClose('close_button');
+        if (openDrawer) onSizeChartClose('close_button'); 
       } else if (e.target.matches && e.target.matches('.size-cart-drawer-overlay')) {
         var openDrawer = document.querySelector('.size-chart-drawer.open');
         if (openDrawer) onSizeChartClose('overlay_click');
       }
     }, true);
 
-      console.log('tabloading check')
     // Vanilla JS tab delegation for Size Guide vs How to Measure + GA4 tracking
     document.addEventListener('click', function(e) {
       var tabBtn = e.target.closest('.tab-a');
