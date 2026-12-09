@@ -1153,6 +1153,7 @@
 <div class="size-cart-drawer-overlay" data-size-guide-overlay="{{ cart_size_guide_id }}"></div>
 
 <script>
+      console.log('normal')
   window.kisahWhenJQueryReady(function ($) {
     if (window.kisahCartSizeGuideEventsBound) return;
     window.kisahCartSizeGuideEventsBound = true;
@@ -1174,7 +1175,6 @@
         console.warn('[GA4 Cart Size Guide Event Error]', err);
       }
     }
-      console.log('normal')
 
     $(document).on('click', '.cart-item-size-guide .tab-a', function (event) {
       event.preventDefault();
