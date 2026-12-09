@@ -63,11 +63,12 @@
                 -%}
                 {%- if block.settings.image != blank -%}
                   <img
-                    src="{{ block.settings.image | image_url: width: 360 }}"
+                    src="{{ block.settings.image | image_url: width: 480 }}"
                     srcset="{{ block.settings.image | image_url: width: 180 }} 180w,
                             {{ block.settings.image | image_url: width: 280 }} 280w,
-                            {{ block.settings.image | image_url: width: 360 }} 360w"
-                    sizes="(max-width: 768px) 76px, {{ desk_card_size }}px"
+                            {{ block.settings.image | image_url: width: 360 }} 360w,
+                            {{ block.settings.image | image_url: width: 480 }} 480w"
+                    sizes="(max-width: 768px) 76px, 220px"
                     alt="{{ item_title | escape }}"
                     loading="{{ img_loading }}"
                     decoding="async"
@@ -251,38 +252,43 @@
       margin-bottom: 24px;
     }
     .v5-revamp-cats .v5-cats-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 20px;
-      justify-content: safe center;
-      padding-bottom: 8px;
+      overflow: visible;
+      padding: 4px 0 8px;
     }
     .v5-revamp-cats .v5-cat-item {
-      flex: 0 0 {{ desk_card_size | times: 0.85 | round }}px;
-      max-width: {{ desk_card_size | times: 0.85 | round }}px;
+      flex: none;
+      max-width: 100%;
+      width: 100%;
     }
     .v5-revamp-cats .v5-cat-media {
-      width: {{ desk_card_size | times: 0.85 | round }}px;
-      height: {{ desk_card_size | times: 0.85 | round }}px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
       margin-bottom: 10px;
     }
     .v5-revamp-cats .v5-cat-name {
       font-size: 13px;
     }
     .v5-revamp-cats .v5-cats-arrow {
-      display: flex;
+      display: none !important;
     }
   }
 
   @media (min-width: 1200px) {
     .v5-revamp-cats .v5-cats-track {
-      gap: 24px;
+      gap: 20px;
     }
     .v5-revamp-cats .v5-cat-item {
-      flex: 0 0 {{ desk_card_size }}px;
-      max-width: {{ desk_card_size }}px;
+      flex: none;
+      max-width: 100%;
     }
     .v5-revamp-cats .v5-cat-media {
-      width: {{ desk_card_size }}px;
-      height: {{ desk_card_size }}px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
       margin-bottom: 12px;
     }
     .v5-revamp-cats .v5-cat-name {
