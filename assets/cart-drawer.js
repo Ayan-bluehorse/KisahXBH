@@ -13,6 +13,7 @@ class CartDrawer extends SideDrawer {
     this.handleVariantChange = this.handleVariantChange.bind(this);
     this.handleQuantityInputChange = this.handleQuantityInputChange.bind(this);
     this.handleSizeGuideClick = this.handleSizeGuideClick.bind(this);
+    this.handleSizeGuideControls = this.handleSizeGuideControls.bind(this);
     this.addEventListener('click', this.handleQuantityClick, true);
     this.addEventListener('change', this.handleVariantChange, true);
     this.addEventListener('change', this.handleQuantityInputChange, true);
@@ -21,6 +22,7 @@ class CartDrawer extends SideDrawer {
     document.addEventListener('dispatch:cart-drawer:refresh', this.cartRefreshHandler);
     document.addEventListener('cart:updated', this.cartRefreshHandler);
     document.addEventListener('click', this.handleSizeGuideClick, true);
+    document.addEventListener('click', this.handleSizeGuideControls);
     this.addEventListener('on:cart-drawer:before-open', () => {
       theme.manuallyLoadImages(this);
       this.querySelectorAll('cc-cart-cross-sell').forEach((el) => el.init());
@@ -49,6 +51,7 @@ class CartDrawer extends SideDrawer {
     document.removeEventListener('dispatch:cart-drawer:refresh', this.cartRefreshHandler);
     document.removeEventListener('cart:updated', this.cartRefreshHandler);
     document.removeEventListener('click', this.handleSizeGuideClick, true);
+    document.removeEventListener('click', this.handleSizeGuideControls);
     document.removeEventListener('dispatch:cart-drawer:open', this.openDrawerViaEventHandler);
     document.removeEventListener('dispatch:cart-drawer:close', this.closeDrawerViaEventHandler);
     this.removeEventListener('click', this.handleTitleMoreClick, true);
@@ -146,11 +149,11 @@ class CartDrawer extends SideDrawer {
       if (guide.parentElement !== document.body) document.body.appendChild(guide);
       if (overlay && overlay.parentElement !== document.body) document.body.appendChild(overlay);
 
-      this.querySelectorAll('.cart-item-size-guide.open').forEach((openGuide) => {
+      document.querySelectorAll('.cart-item-size-guide.open').forEach((openGuide) => {
         openGuide.classList.remove('open');
         openGuide.setAttribute('aria-hidden', 'true');
       });
-      this.querySelectorAll('[data-size-guide-overlay].is-visible').forEach((openOverlay) => {
+      document.querySelectorAll('[data-size-guide-overlay].is-visible').forEach((openOverlay) => {
         openOverlay.classList.remove('is-visible');
       });
 
@@ -167,7 +170,6 @@ class CartDrawer extends SideDrawer {
       if (guide) {
         guide.classList.remove('open');
         guide.setAttribute('aria-hidden', 'true');
-        guide.parentElement?.querySelector(`[data-size-guide-overlay="${CSS.escape(guide.id)}"]`)?.classList.remove('is-visible');
         document.querySelector(`[data-size-guide-overlay="${CSS.escape(guide.id)}"]`)?.classList.remove('is-visible');
       }
     }
@@ -187,6 +189,62 @@ class CartDrawer extends SideDrawer {
     } catch (e) {
       console.warn('[GA4 Cart Event Error]', e);
     }
+  }
+
+  handleSizeGuideControls(evt) {
+    const tabButton = evt.target.closest('.cart-item-size-guide .tab-a');
+    if (tabButton) {
+      evt.preventDefault();
+      const guide = tabButton.closest('.cart-item-size-guide');
+      const tabId = tabButton.dataset.id;
+      if (!guide || !tabId) return;
+
+      guide.querySelectorAll('.tab-a').forEach((button) => {
+        button.classList.toggle('active-a', button === tabButton);
+      });
+      guide.querySelectorAll('.tab').forEach((tab) => {
+        tab.classList.toggle('tab-active', tab.dataset.id === tabId);
+      });
+
+      this.sendCartSizeGuideEvent('size_chart_tab_click', {
+        tab_id: tabId,
+        tab_name: tabButton.textContent.trim()
+      });
+      return;
+    }
+
+    const unitButton = evt.target.closest('.cart-item-size-guide .sc-unit');
+    if (!unitButton) return;
+
+    const guide = unitButton.closest('.cart-item-size-guide');
+    const unit = unitButton.dataset.scUnit;
+    if (!guide || !['in', 'cm'].includes(unit)) return;
+
+    guide.querySelectorAll('.sc-unit').forEach((button) => {
+      button.classList.toggle('is-active', button === unitButton);
+    });
+    guide.querySelectorAll('.sc-table td[data-in]').forEach((cell) => {
+      const inches = Number.parseFloat(cell.dataset.in);
+      if (Number.isFinite(inches)) {
+        cell.textContent = unit === 'cm' ? String(Math.round(inches * 2.54 * 10) / 10) : String(inches);
+      }
+    });
+
+    this.sendCartSizeGuideEvent('size_chart_unit_toggle', { unit });
+  }
+
+  sendCartSizeGuideEvent(eventName, extraParams = {}) {
+    const payload = {
+      event_category: 'size_chart',
+      source: 'cart_drawer',
+      ...extraParams
+    };
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, payload);
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...payload });
   }
 
   handleQuantityClick(evt) {
