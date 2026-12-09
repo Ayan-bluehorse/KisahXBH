@@ -896,7 +896,7 @@
       text-decoration: underline;
     }
   }
-  cart-drawer.js-cart-drawer{
+  {% comment %} cart-drawer.js-cart-drawer{
     z-index:99999;
   }
   body:has(cart-drawer.js-cart-drawer[open]).template-product .size-chart-drawer.cart-item-size-guide, body:has(cart-drawer.js-cart-drawer[open]) .size-chart-drawer.cart-item-size-guide {
@@ -905,7 +905,7 @@
 
 body:has(cart-drawer.js-cart-drawer[open]) .cart-item-size-guide.open + .size-cart-drawer-overlay, body:has(cart-drawer.js-cart-drawer[open]) .size-cart-drawer-overlay.is-visible {
     z-index: 99999 !important;
-}
+} {% endcomment %}
 </style>
 
 {%- unless template.name == 'cart' or settings.cart_type == 'page' -%}
