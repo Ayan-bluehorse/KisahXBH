@@ -43,41 +43,7 @@
   }
 
   function buildWhatsAppUrl() {
-    var inquiryId = getInquiryId();
-    var isProductPage = window.location.pathname.indexOf('/products/') !== -1 ||
-                        !!document.querySelector('meta[property="og:type"][content="product"]');
-    var isCollectionPage = window.location.pathname.indexOf('/collections/') !== -1;
-
-    var currentUrl = window.location.href;
-    var msg = '';
-
-    if (isProductPage) {
-      var titleEl = document.querySelector('.product-title, h1.product-title, .product__title, h1');
-      var title = titleEl ? titleEl.textContent.trim() : document.title.split('|')[0].trim();
-      var selectedSize = getSelectedSize();
-
-      // Ensure variant ID is reflected in URL if selected
-      var variantInput = document.querySelector('select[name="id"], input[name="id"]');
-      var variantId = variantInput ? variantInput.value : '';
-      if (variantId && currentUrl.indexOf('variant=') === -1) {
-        var sep = currentUrl.indexOf('?') !== -1 ? '&' : '?';
-        currentUrl = currentUrl + sep + 'variant=' + variantId;
-      }
-
-      msg = 'Hello ! I was browsing through your website and wanted to know more about this product:\n' +
-            title + (selectedSize ? ' (Size: ' + selectedSize + ')' : '') + '\n' +
-            currentUrl;
-    } else if (isCollectionPage) {
-      var colTitleEl = document.querySelector('.collection-title, h1.collection-title, h1');
-      var colTitle = colTitleEl ? colTitleEl.textContent.trim() : '';
-
-      msg = 'Hello ! I was browsing through your website and wanted to know more about ' + (colTitle ? colTitle : 'your products') + ':\n' +
-            currentUrl;
-    } else {
-      msg = 'Hello ! I was browsing through your website and wanted to know more about your products\n' +
-            currentUrl;
-    }
-
+    var msg = 'Hi Kisah, I have a query, can you help?';
     return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
   }
 
