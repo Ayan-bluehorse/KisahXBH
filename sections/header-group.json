@@ -206,11 +206,18 @@
             "menu_image": "shopify://shop_images/WhatsApp_Image_2026-10-24_at_12.49.57_AM.webp"
           }
         },
+        "menu_image_LT7p9n": {
+          "type": "menu_image",
+          "settings": {
+            "menu_title": "Bandhgala",
+            "menu_image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.21_PM.webp"
+          }
+        },
         "menu_image_46gQwg": {
           "type": "menu_image",
           "settings": {
-            "menu_title": "Nehru Jacket",
-            "menu_image": "shopify://shop_images/Group_237799.jpg"
+            "menu_title": "Nehru Jackets",
+            "menu_image": "shopify://shop_images/WhatsApp_Image_2026-10-23_at_3.49.22_PM_1.jpg"
           }
         },
         "menu_image_7E7jXi": {
@@ -292,6 +299,7 @@
         "menu_image_kgjKFP",
         "menu_image_jBVawH",
         "menu_image_XY3abf",
+        "menu_image_LT7p9n",
         "menu_image_46gQwg",
         "menu_image_7E7jXi",
         "menu_image_qci3aW",
